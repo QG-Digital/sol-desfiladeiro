@@ -38,7 +38,16 @@ A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas 
 
 ## 🧙 Os personagens
 
-São **350**, cada um com 3 skills e uma ultimate. E os 350 também aparecem do lado de lá.
+São **350**, e cada um luta do jeito dele: tanque se protege, curandeiro cura, espadachim atravessa a fila, mago joga bola de fogo. Os 350 também aparecem do lado de lá.
+
+- **Tropas comuns:** uma habilidade própria, que combina com o papel dela
+- **Super tropas e chefes:** 3 habilidades e uma ultimate
+- **19 heróis:** poderes que só eles têm, como parar o tempo ou passar inimigo pro teu lado, e um bônus pro exército inteiro
+
+| Tropa | Herói |
+|:---:|:---:|
+| <img src="imagens/tropa.png" alt="Ficha do Guerreiro, com a habilidade Ativar Escudo" width="230"> | <img src="imagens/heroi.png" alt="Ficha da Sol Claude, com quatro habilidades e uma presença" width="230"> |
+
 
 <div align="center"><img src="imagens/animacoes.gif" alt="Personagens andando, atacando e usando skills" width="520"></div>
 
@@ -63,6 +72,7 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 ## 🗺️ Tem mais
 
 - 600 mapas em 8 ambientes: 4.800 combinações, alguns bem grandes
+- Poderes com brilho leve ou forte, tu escolhe nas Opções
 - Combos entre tropas da mesma família ou do mesmo elemento
 - Bicho dourado que foge com dinheiro: toca nele!
 - Uma música pra cada ambiente
@@ -82,6 +92,7 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas, música
 |---|---|
 | `sim.js` | Regras, números e batalha |
 | `game.js` | Telas, toque e desenho da luta |
+| `skills.js` | Classe e habilidades de cada personagem |
 | `rig.js` | Monta e anima os personagens |
 | `maps.js` | Cria os mapas |
 | `story.js` | Abertura e história |

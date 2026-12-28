@@ -99,11 +99,13 @@ function build(){atlas=document.createElement('canvas');atlas.width=AW;atlas.hei
  fogo:b=>{b(8,12,16,16,'#ff6a1a',5);b(12,4,8,14,'#ff6a1a',3);b(12,17,8,10,'#ffd23f',3)},neve:b=>{b(14.4,2,3.2,28,'#bff0ff',.6);b(2,14.4,28,3.2,'#bff0ff',.6);b(6,6,5,5,'#bff0ff',.8);b(21,6,5,5,'#bff0ff',.8);b(6,21,5,5,'#bff0ff',.8);b(21,21,5,5,'#bff0ff',.8)},gota:b=>{b(8,12,16,16,'#8ad63a',5);b(12,4,8,12,'#8ad63a',3);b(11,18,4,5,'#d8f7a0',1)},
  peso:b=>{b(8,14,16,4,'#c3ccd6',.8);b(2,9,7,14,'#59616a',1.4);b(23,9,7,14,'#59616a',1.4)},espinho:b=>{for(var i=0;i<4;i++){b(3+i*7,10+i%2*3,4.6,18,'#c3ccd6',.6);b(4+i*7,4+i%2*3,2.6,8,'#ffffff',.6)}},machado:b=>{b(5,5,10,13,'#c3ccd6',3);b(17,5,10,13,'#c3ccd6',3);b(14,4,4,25,'#7d4a22',1)},
  fenix:b=>{b(2,6,10,10,'#ffb02e',3);b(20,6,10,10,'#ffb02e',3);b(12,8,8,16,'#ff7a2e',3);b(12,3,8,7,'#ffd23f',2);b(10,22,4,8,'#d8443a',1);b(18,22,4,8,'#d8443a',1)}});
+ put('esc',64,b=>{b(6,4,20,14,'#ffffff',2.2);b(9,16,14,6,'#ffffff',2);b(13,21,6,5,'#ffffff',1.4);b(14.4,6,3.2,15,'#b9c4d0',.6)},0);
  for(k in ic)put('i_'+k,64,ic[k]);G.dirty=true}
 function icon(n){icon.c=icon.c||{};if(icon.c[n])return icon.c[n];var c=document.createElement('canvas'),s=SP[n];if(!s){c.width=c.height=112;var o=new Uint8ClampedArray(112*112*4);RIG.render(model(n),0,112,o,{fill:.84,base:.95,noorb:1,fat:1});var im=new ImageData(o,112,112);for(var i=0;i<o.length;i+=4)if(o[i+3]&&o[i]+o[i+1]+o[i+2]===0){o[i]=28;o[i+1]=14;o[i+2]=10}c.getContext('2d').putImageData(im,0,0)}else{c.width=c.height=s[6];c.getContext('2d').drawImage(atlas,s[4],s[5],s[6],s[6],0,0,s[6],s[6])}return icon.c[n]=c.toDataURL()}
 // ---------- atlas animado: cada boneco ocupa 18 quadros, desenhados na hora ----------
 var MO={},RC={},FREE=[],QU=[],buf96=new Uint8Array(CC*CC*4),frameNo=0,skinC='#6fae3e';for(var fi=CN*CR-1;fi>=0;fi--)FREE.push(fi);
-function atOf(k){var U=SIM.UN[k],O=SIM.OR[k],H=SIM.HE[k];return U?U.at:O&&O.at?O.at:H?H.base:'guerreiro'}
+var ATM={tanque:'guerreiro',espada:'guerreiro',veloz:'ninja',mago:'maga'};function atOf(k){var a=at0(k);return ATM[a]||a}
+function at0(k){var U=SIM.UN[k],O=SIM.OR[k],H=SIM.HE[k];return U?U.at:O&&O.at?O.at:H?H.base:'guerreiro'}
 function model(k){if(MO[k])return MO[k];var sp=SKILLS.SPEC[k]||SKILLS.SPEC.guerreiro;return MO[k]=RIG.build(sp.replace('@',skinC),atOf(k))}
 function setSkin(c){if(c===skinC)return;skinC=c;['orc','pivete','lanceiro','escudeiro','bruto','grandao','xama','elite','chefe'].forEach(k=>{delete MO[k];drop(k);if(icon.c)delete icon.c[k]})}
 function drop(k){var r=RC[k];if(!r)return;r.c.forEach(c=>{if(c>=0)FREE.push(c)});for(var f=0;f<18;f++)delete SP[r.n[f]];delete RC[k];QU=QU.filter(q=>q[0]!==r)}
