@@ -1,0 +1,100 @@
+<div align="center">
+
+<img src="imagens/capa.png" alt="Sol Desfiladeiro: a Sol de cajado erguido entre o exército do castelo e a horda do Eclipse" width="520">
+
+# ☀️ Sol Desfiladeiro
+
+**Monta teu exército, segura a horda e junta os 7 pedaços do sol.**
+
+[![Baixar o jogo](https://img.shields.io/badge/BAIXAR_O_JOGO-Android-ffc531?style=for-the-badge&logo=android&logoColor=white&labelColor=3b261c)](https://github.com/QG-Digital/sol-desfiladeiro/raw/main/SolDesfiladeiro.apk)
+
+Grátis · Sem anúncio · Sem compra · Funciona sem internet
+
+</div>
+
+---
+
+## 📖 A história
+
+O Eclipse ficou com inveja e engoliu a luz. O sol não aguentou e quebrou em **7 pedaços**, e cada um caiu num canto do mundo. Agora a Sol ergueu um castelo, chamou quem tinha coragem e foi buscar tudo de volta.
+
+<div align="center"><img src="imagens/abertura.gif" alt="Abertura do jogo, com a Sol dando tchau e a história em cenas" width="300"></div>
+
+## ⚔️ Como é o jogo
+
+A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas lutam sozinhas. Tu cuida do dinheiro, das melhorias e de onde fica cada torre.
+
+<div align="center"><img src="imagens/batalha.gif" alt="Batalha no jogo" width="300"></div>
+
+| Jornada | Cartas | Torres | Poder |
+|:---:|:---:|:---:|:---:|
+| <img src="imagens/jornada.png" alt="Tela da Jornada" width="190"> | <img src="imagens/cartas.png" alt="Tela de escolher carta" width="190"> | <img src="imagens/torres.png" alt="Tela das torres" width="190"> | <img src="imagens/poder.png" alt="Tela de poder" width="190"> |
+| São 7 regiões, com um Guardião na fase 20 de cada uma | A cada 5 fases, tu escolhe 1 de 3 | São 19 torres, e os bichos podem derrubar | Quando o castelo cai, tu ganha almas e volta mais forte |
+
+| Noite Fechada | O Eclipse |
+|:---:|:---:|
+| <img src="imagens/noite.png" alt="Fase surpresa de noite" width="260"> | <img src="imagens/eclipse.png" alt="Luta contra o Eclipse" width="260"> |
+| Uma das 9 fases surpresa | Venceu ele, abre um mundo novo e mais difícil |
+
+## 🧙 Os personagens
+
+São **350**, cada um com 3 skills e uma ultimate. E os 350 também aparecem do lado de lá.
+
+<div align="center"><img src="imagens/animacoes.gif" alt="Personagens andando, atacando e usando skills" width="520"></div>
+
+<details>
+<summary><b>Ver todo mundo</b></summary>
+
+![Os 350 personagens](imagens/personagens.jpg)
+
+</details>
+
+## 📲 Como instalar
+
+1. No celular, toca no botão amarelo **Baixar o jogo**, lá em cima.
+2. Abre o arquivo **SolDesfiladeiro.apk** que baixou.
+3. Se o celular perguntar, deixa instalar apps desse lugar.
+4. Toca em **Instalar** e depois em **Abrir**.
+
+Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima, que o progresso continua.
+
+> O jogo tem sangue. Dá pra diminuir ou desligar em **Opções**, na engrenagem.
+
+## 🗺️ Tem mais
+
+- 600 mapas em 8 ambientes: 4.800 combinações, alguns bem grandes
+- Combos entre tropas da mesma família ou do mesmo elemento
+- Bicho dourado que foge com dinheiro: toca nele!
+- Uma música pra cada ambiente
+- Melhorias de força, vida e dinheiro sem limite
+
+<details>
+<summary><b>Pra quem quer mexer no código</b></summary>
+
+<br>
+
+O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas, música e efeitos são todos feitos por código.
+
+- **Testar no computador:** abre `app/assets/index.html` no navegador.
+- **Montar o APK:** roda `build.sh`. Ele procura o build-tools em `tools/android-14` e o `android.jar` em `tools/android-34`.
+
+| Arquivo em `app/assets` | O que faz |
+|---|---|
+| `sim.js` | Regras, números e batalha |
+| `game.js` | Telas, toque e desenho da luta |
+| `rig.js` | Monta e anima os personagens |
+| `maps.js` | Cria os mapas |
+| `story.js` | Abertura e história |
+| `music.js` | Músicas |
+
+</details>
+
+---
+
+<div align="center">
+
+Feito pela [QG Digital](https://github.com/QG-Digital)
+
+Fonte [Jersey 15](https://fonts.google.com/specimen/Jersey+15), licença SIL Open Font License
+
+</div>
