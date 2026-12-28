@@ -1,2 +1,4 @@
 Sol Desfiladeiro - QG Digital. Código, bonecos, mapas e sons feitos do zero.
 Fonte Jersey 15 (SIL Open Font License 1.1), The Soft Type Project Authors.
+Texturas de partícula (fumaça, fogo, faísca, raio): Particle Pack, Kenney (www.kenney.nl), CC0.
+Técnicas estudadas: Dual Kawase Blur (Marius Bjørge, ARM), efeito de onda de choque (pixi-filters, MIT). Código escrito do zero.

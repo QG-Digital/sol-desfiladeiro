@@ -32,6 +32,12 @@ Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro
 
 <div align="center"><img src="imagens/chefes.gif" alt="Entradas de quatro chefes" width="340"></div>
 
+### Luz e efeitos novos
+
+De noite, quem ilumina a briga é a tocha, o castelo, a bola de fogo e a magia. Golpe pesado empurra o ar, bicho queimado se desfaz em brasa e chefe cai em câmera lenta. Na esquerda como era, na direita como ficou:
+
+<div align="center"><img src="imagens/luz.gif" alt="Antes e depois da luz e dos efeitos" width="560"></div>
+
 ### Escolhe a dificuldade
 
 <div align="center"><img src="imagens/dificuldade.png" alt="Tela com Fácil, Normal, Difícil e Impossível" width="230"></div>
@@ -87,6 +93,7 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 - Mapa sorteado a cada fase: o que já caiu fica 30 fases sem voltar
 - Tu começa com 3 tropas e libera as outras vencendo fases
 - Poderes com brilho leve ou forte, tu escolhe nas Opções
+- A qualidade da imagem se ajusta sozinha se o celular não aguentar, e dá pra escolher na mão
 - Combos entre tropas da mesma família ou do mesmo elemento
 - Bicho dourado que foge com dinheiro: toca nele!
 - Uma música pra cada ambiente
@@ -97,7 +104,7 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 
 <br>
 
-O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas, música e efeitos são todos feitos por código.
+O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e música são feitos por código. A imagem passa por um mapa de luz, brilho em Dual Kawase, onda de choque e ajuste de cor.
 
 - **Testar no computador:** abre `app/assets/index.html` no navegador.
 - **Montar o APK:** roda `build.sh`. Ele procura o build-tools em `tools/android-14` e o `android.jar` em `tools/android-34`.
@@ -106,6 +113,8 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas, música
 |---|---|
 | `sim.js` | Regras, números e batalha |
 | `game.js` | Telas, toque e desenho da luta |
+| `gfx.js` | Motor de imagem: desenho, luz, brilho e onda de choque |
+| `parts.js` | Texturas de fumaça, fogo e faísca |
 | `chefes.js` | Entrada e fala de cada chefe |
 | `skills.js` | Classe e habilidades de cada personagem |
 | `rig.js` | Monta e anima os personagens |
@@ -121,6 +130,6 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas, música
 
 Feito pela [QG Digital](https://github.com/QG-Digital)
 
-Fonte [Jersey 15](https://fonts.google.com/specimen/Jersey+15), licença SIL Open Font License
+Fonte [Jersey 15](https://fonts.google.com/specimen/Jersey+15), licença SIL Open Font License · Texturas de partícula do [Particle Pack da Kenney](https://kenney.nl/assets/particle-pack), CC0
 
 </div>
