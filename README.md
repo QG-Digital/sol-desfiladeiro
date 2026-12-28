@@ -26,6 +26,18 @@ A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas 
 
 <div align="center"><img src="imagens/batalha.gif" alt="Batalha no jogo" width="300"></div>
 
+### Os chefes
+
+Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro quebra o gelo. Com a câmera seguindo a batalha, ela vai direto nele.
+
+<div align="center"><img src="imagens/chefes.gif" alt="Entradas de quatro chefes" width="340"></div>
+
+### Escolhe a dificuldade
+
+<div align="center"><img src="imagens/dificuldade.png" alt="Tela com Fácil, Normal, Difícil e Impossível" width="230"></div>
+
+### As telas
+
 | Jornada | Cartas | Torres | Poder |
 |:---:|:---:|:---:|:---:|
 | <img src="imagens/jornada.png" alt="Tela da Jornada" width="190"> | <img src="imagens/cartas.png" alt="Tela de escolher carta" width="190"> | <img src="imagens/torres.png" alt="Tela das torres" width="190"> | <img src="imagens/poder.png" alt="Tela de poder" width="190"> |
@@ -72,6 +84,8 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 ## 🗺️ Tem mais
 
 - 600 mapas em 8 ambientes: 4.800 combinações, alguns bem grandes
+- Mapa sorteado a cada fase: o que já caiu fica 30 fases sem voltar
+- Tu começa com 3 tropas e libera as outras vencendo fases
 - Poderes com brilho leve ou forte, tu escolhe nas Opções
 - Combos entre tropas da mesma família ou do mesmo elemento
 - Bicho dourado que foge com dinheiro: toca nele!
@@ -92,6 +106,7 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas, música
 |---|---|
 | `sim.js` | Regras, números e batalha |
 | `game.js` | Telas, toque e desenho da luta |
+| `chefes.js` | Entrada e fala de cada chefe |
 | `skills.js` | Classe e habilidades de cada personagem |
 | `rig.js` | Monta e anima os personagens |
 | `maps.js` | Cria os mapas |

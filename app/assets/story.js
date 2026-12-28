@@ -56,5 +56,6 @@ function play(sc,cb){if(!on)open();var i=-1,ty,txt='',n=0,c=box.querySelector('#
  function wr(){clearInterval(ty);n=0;ty=setInterval(function(){n+=1;c.innerHTML=txt.slice(0,n)+'<span style="opacity:0">'+txt.slice(n)+'</span><small>'+(i===sc.length-1?'Bora! ▶':'Toque ▶')+'</small>';if(n>=txt.length)clearInterval(ty)},28)}
  function nx(){i++;if(i>=sc.length){clearInterval(ty);box.onclick=null;end(cb);return}txt=sc[i][1];run(sc[i][0]);wr()}
  s.onclick=function(e){e.stopPropagation();i=sc.length;nx()};box.onclick=function(){if(n<txt.length&&n>0){n=txt.length-1;return}nx()};nx()}
-R.STORY={splash:splash,play:play,HIST:HIST,FIM:FIM,on:function(){return on},scenes:{sSplash:sSplash,s1:s1,s2:s2,s3:s3,s4:s4,s5:s5,s6:s6,s7:s7},sp:1};
+function back(k){if(!on)open();['#stl','#stb','#stt'].forEach(function(e){box.querySelector(e).style.display='none'});box.onclick=null;run({s4:s4,s5:s5}[k]);return box}
+R.STORY={back:back,close:function(){end()},splash:splash,play:play,HIST:HIST,FIM:FIM,on:function(){return on},scenes:{sSplash:sSplash,s1:s1,s2:s2,s3:s3,s4:s4,s5:s5,s6:s6,s7:s7},sp:1};
 })(window);

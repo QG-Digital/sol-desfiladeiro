@@ -1,5 +1,5 @@
 require('../app/assets/chars.js');require('../app/assets/skills.js');require('../app/assets/maps.js');require('../app/assets/sim.js');
-const M=SIM,S=M.fresh(),mins=+process.argv[2]||60,V=process.argv[3];if(process.env.LOAD)Object.assign(S,JSON.parse(require('fs').readFileSync(process.env.LOAD)));const g=new M.Game(S);S.auto=true;g.opt.cap=500;g.opt.ucap=150;
+const M=SIM,S=Object.assign(M.fresh(),{dif:+(process.env.DIF||1)}),mins=+process.argv[2]||60,V=process.argv[3];if(process.env.LOAD)Object.assign(S,JSON.parse(require('fs').readFileSync(process.env.LOAD)));const g=new M.Game(S);S.auto=true;g.opt.cap=500;g.opt.ucap=150;
 let t0=Date.now(),wins=0,lose=0,sinceUp=0,best=0,pr=0,last='',log=[];
 const spend=()=>{let ok=1;while(ok){ok=0;for(const k of ['slot','dano','vida','cash','rate','aspd','base'])if(M.buyUp(S,k))ok=1;if(M.buyPath(S,'guerreiro'))ok=1;for(const k in M.TU)if(M.buyTree(S,k))ok=1;const l=Object.keys(M.TR).sort((a,b)=>M.trP(a,S.tree[a]||0)-M.trP(b,S.tree[b]||0));if(M.buyTree(S,l[0]))ok=1;}
  };
@@ -17,5 +17,5 @@ for(let i=0;i<mins*1200;i++){g.step();
    else if(have.every(Boolean)&&(sinceUp>=1||S.level>=26)&&M.startEclipse(S)){console.log((i/1200|0)+'min tenta o Eclipse');sinceUp=0;g.load(20)}
    else if(sinceUp>=5&&M.crownsFor(S)){pr++;const c=M.prestige(S);if(V)console.log((i/1200|0)+'min prestigio',pr,'max',best,'+'+c);spend();best=0;sinceUp=0;g.load(S.level)}}}}
 if(V=='2')console.log(log.join('\n'));
-console.log('fim: mundo',S.world,'regiao',S.zone+1,'fase',S.level,'melhores',S.zb.join(),'vit',wins,'der',lose,'prest',pr,'arvore',M.trLv(S),JSON.stringify(S.up),'cartas',Object.keys(S.rel).length,'marcos',JSON.stringify(S.mst),'ms/passo',((Date.now()-t0)/mins/1200).toFixed(2));
+console.log('dur media real',(mins*2/(wins+lose)).toFixed(1)+'min','fim: mundo',S.world,'regiao',S.zone+1,'fase',S.level,'melhores',S.zb.join(),'vit',wins,'der',lose,'prest',pr,'arvore',M.trLv(S),JSON.stringify(S.up),'cartas',Object.keys(S.rel).length,'marcos',JSON.stringify(S.mst),'ms/passo',((Date.now()-t0)/mins/1200).toFixed(2));
 if(!isFinite(S.cash)||isNaN(S.cash)||isNaN(S.souls))console.log('NUMERO QUEBRADO',S.cash,S.souls);
