@@ -1,0 +1,9 @@
+// castelo (4 niveis) e todas as torres de perto
+const {chromium}=require('/home/claude/t/node_modules/playwright');
+(async()=>{const E=require('child_process').execSync('ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome').toString().trim().split('\n')[0];const b=await chromium.launch({executablePath:E,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});const er=[];
+const p=await b.newPage({viewport:{width:460,height:460}});p.on('pageerror',e=>er.push(e.stack));p.on('console',m=>!/GPU stall/.test(m.text())&&er.push(m.text()));await p.addInitScript(()=>{window.__nosplash=1});
+await p.goto('file://'+__dirname+'/../app/assets/index.html');await p.waitForTimeout(1500);await p.evaluate(()=>{window.__hold=true;document.getElementById('mod').classList.remove('on');document.head.insertAdjacentHTML('beforeend','<style>#pan{display:none!important}#view>*:not(canvas#cv){display:none!important}.toast{display:none!important}</style>')});
+let n=0;const shot=()=>p.screenshot({path:`G${n++}.png`});
+for(const [lv,th,hp] of [[0,2,1],[6,1,1],[12,4,1],[18,7,1],[6,2,.5],[6,0,0]]){await p.evaluate(([lv,th,hp])=>{const {S,g,cam}=__t;S.gq=2;__t.setQ();S.fix=7;S.fixT=th;S.up={base:lv};S.fol=0;S.tw=[];SIM.touch();g.load(6);__t.events();for(let i=0;i<g.top;i++)g.t[i]=0;cam.x=g.cx;cam.y=g.cy-1;cam.z=460/14;__t.clampCam();for(let q=0;q<14;q++)__t.loop1(.05);if(hp<1){g.base=g.mbase*hp;for(let q=0;q<(hp?30:16);q++)__t.loop1(.05)}},[lv,th,hp]);await shot()}
+await p.evaluate(()=>{const {S,g,cam}=__t;S.fix=7;S.fixT=1;S.up={};SIM.touch();g.load(6);__t.events();for(let i=0;i<g.top;i++)g.t[i]=0;g.T=[];Object.keys(SIM.TW).forEach((k,i)=>{g.T.push({ref:{k,lv:i%3===0?1:i%3===1?5:8},k,x:g.cx-8+(i%5)*4,y:g.cy-20+(i/5|0)*4.4,hp:1,mh:1,cd:9,sp:9,a:-9,a2:-9})});cam.x=g.cx;cam.y=g.cy-14;cam.z=460/21;__t.clampCam();for(let q=0;q<10;q++)__t.loop1(.05)});await shot();
+console.log(er.slice(0,4));await b.close()})()

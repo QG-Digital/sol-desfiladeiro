@@ -32,11 +32,21 @@ Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro
 
 <div align="center"><img src="imagens/chefes.gif" alt="Entradas de quatro chefes" width="340"></div>
 
-### Luz e efeitos novos
+### As finalizações
 
-De noite, quem ilumina a briga é a tocha, o castelo, a bola de fogo e a magia. Golpe pesado empurra o ar, bicho queimado se desfaz em brasa e chefe cai em câmera lenta. Na esquerda como era, na direita como ficou:
+Qualquer personagem tem uma chance pequena de terminar a luta com um golpe especial. São 20: arrancar a cabeça, partir ao meio, empalar, congelar e quebrar, virar luz. A câmera chega perto pra mostrar.
 
-<div align="center"><img src="imagens/luz.gif" alt="Antes e depois da luz e dos efeitos" width="560"></div>
+<div align="center"><img src="imagens/finalizacoes.gif" alt="Seis finalizações diferentes e o castelo desmoronando" width="400"></div>
+
+Cada bicho cai do jeito dele:
+
+- **Gente e animal:** sangra, manca, se arrasta. O sangue bate na parede e escorre
+- **Esqueleto e golem:** desmonta ou quebra em pedaços, sem sangue
+- **Aranha, planta e gosma:** sangue de outra cor
+- **Espírito:** se apaga
+- **Pancada forte sem matar:** o personagem voa longe, cai e levanta
+
+O castelo e as torres também caem aos pedaços. De noite, quem ilumina a briga é a tocha, a bola de fogo e a magia.
 
 ### Escolhe a dificuldade
 
@@ -62,9 +72,17 @@ São **350**, e cada um luta do jeito dele: tanque se protege, curandeiro cura, 
 - **Super tropas e chefes:** 3 habilidades e uma ultimate
 - **19 heróis:** poderes que só eles têm, como parar o tempo ou passar inimigo pro teu lado, e um bônus pro exército inteiro
 
-| Tropa | Herói |
-|:---:|:---:|
-| <img src="imagens/tropa.png" alt="Ficha do Guerreiro, com a habilidade Ativar Escudo" width="230"> | <img src="imagens/heroi.png" alt="Ficha da Sol Claude, com quatro habilidades e uma presença" width="230"> |
+### Evoluções
+
+Cada personagem evolui até 3 vezes. O Guerreiro vira Guerreiro Superior, depois Oficial, depois Lendário, e muda de armadura, tamanho e força. As criaturas têm nomes e visuais próprios.
+
+### As Sols
+
+A cada pedaço do sol que tu junta, uma Sol entra pro time como heroína. São 6.
+
+| Tropa e evoluções | Evoluiu | Herói |
+|:---:|:---:|:---:|
+| <img src="imagens/tropa.png" alt="Ficha do Guerreiro com as 3 evoluções" width="200"> | <img src="imagens/evoluiu.png" alt="Guerreiro virou Guerreiro Superior" width="200"> | <img src="imagens/heroi.png" alt="Ficha da Sol Claude, com quatro habilidades e uma presença" width="200"> |
 
 
 <div align="center"><img src="imagens/animacoes.gif" alt="Personagens andando, atacando e usando skills" width="520"></div>
@@ -85,7 +103,7 @@ São **350**, e cada um luta do jeito dele: tanque se protege, curandeiro cura, 
 
 Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima, que o progresso continua.
 
-> O jogo tem sangue. Dá pra diminuir ou desligar em **Opções**, na engrenagem.
+> O jogo tem sangue. Dá pra diminuir ou desligar o sangue e as finalizações em **Opções**, na engrenagem.
 
 ## 🗺️ Tem mais
 
@@ -104,7 +122,7 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 
 <br>
 
-O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e música são feitos por código. A imagem passa por um mapa de luz, brilho em Dual Kawase, onda de choque e ajuste de cor.
+O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e música são feitos por código. Os bonecos em luta são 3D de verdade, desenhados direto na placa de vídeo, com ossos e queda por física. A imagem passa por um mapa de luz, brilho em Dual Kawase, onda de choque e ajuste de cor.
 
 - **Testar no computador:** abre `app/assets/index.html` no navegador.
 - **Montar o APK:** roda `build.sh`. Ele procura o build-tools em `tools/android-14` e o `android.jar` em `tools/android-34`.
@@ -114,12 +132,16 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e músic
 | `sim.js` | Regras, números e batalha |
 | `game.js` | Telas, toque e desenho da luta |
 | `gfx.js` | Motor de imagem: desenho, luz, brilho e onda de choque |
+| `corpo.js` | Corpo 3D: ossos, queda, corte e sombra |
+| `poses.js` | Poses de andar, atacar, cair e se arrastar |
+| `evo.js` | Nome e visual das evoluções |
+| `cenario.js` | Terreno, árvores e enfeites em 3D |
 | `parts.js` | Texturas de fumaça, fogo e faísca |
 | `chefes.js` | Entrada e fala de cada chefe |
 | `skills.js` | Classe e habilidades de cada personagem |
 | `rig.js` | Monta e anima os personagens |
 | `maps.js` | Cria os mapas |
-| `story.js` | Abertura e história |
+| `story.js` | Abertura e história em desenho |
 | `music.js` | Músicas |
 
 </details>

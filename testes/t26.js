@@ -1,0 +1,7 @@
+// laco de verdade: a camera da finalizacao abre, fecha e a placa some
+const {chromium}=require('/home/claude/t/node_modules/playwright');
+(async()=>{const E=require('child_process').execSync('ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome').toString().trim().split('\n')[0];const b=await chromium.launch({executablePath:E,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});const er=[];
+const p=await b.newPage({viewport:{width:320,height:680}});p.on('pageerror',e=>er.push(e.stack));await p.addInitScript(()=>{window.__nosplash=1});await p.goto('file://'+__dirname+'/../app/assets/index.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>{const {S,g,cam}=__t;S.dif=1;S.fat=0;S.gore=2;S.intro=1;document.getElementById('mod').classList.remove('on');SIM.touch();g.load(3);__t.events();for(let i=0;i<g.top;i++)g.t[i]=0;const x=g.cx,y=g.cy+4;const i=g.add(2,'guerreiro',x,y,{hp:1e9,d:1,r:.6,sp:0,rg:1,as:1,sl:10,ez:0});cam.f=true;window.Q={z:cam.z,s:[]};__t.fatal({e:'fat',i:-1,z:0,fa:-1.3,kd:0,x:x+1.4,y,k:'orc',o:1,r:.6,dx:1,dy:0,f:1,w:'cut',a:i,ka:'guerreiro',ra:.6,za:0,xa:x,ya:y,ta:2,T:1.5,D:1.4})});
+for(let i=0;i<14;i++){await p.waitForTimeout(700);console.log(await p.evaluate(()=>[!!__t.FZ(),document.getElementById('fat').classList.contains('on'),__t.cam.z.toFixed(1),__t.FTL().length].join(' ')))}
+console.log(er);await b.close()})()
