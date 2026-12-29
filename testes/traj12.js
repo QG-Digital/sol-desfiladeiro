@@ -1,0 +1,5 @@
+// por onde a horda passou de verdade: grava posicoes e solta json pra desenhar
+const A=process.argv[2]||'../app/assets/';for(const f of ['chars','skills','maps','sim','habil','feit','rotas'])try{require(A+f+'.js')}catch(e){}
+const M=SIM,S=M.fresh(),g=new M.Game(S),out=[];for(const id of process.argv[3].split(',').map(Number)){S.fix=id;S.level=8;S.tw=[];g.load(8);S.units=[];S.heq=[];g.T=[];g.base=g.mbase=1e9;g.total=g.left=260;const W=g.map.W,H=g.map.H,D=new Array(W*H*4).fill(0),P=[];for(let i=0;i<4200;i++){g.step();g.E.length=0;g.acc=[];for(let j=0;j<g.top;j++)if(g.t[j]==1&&!g.sm[j]&&!g.gl[j]&&Math.hypot(g.x[j]-g.cx,g.y[j]-g.cy)>4)D[(g.y[j]*2|0)*W*2+(g.x[j]*2|0)]++}
+ const o=[];for(let y=0;y<H*2;y++)for(let x=0;x<W*2;x++)o.push(g.sd[y*W*2+x]<0?1:0);let used=0,op=0;for(let q=0;q<o.length;q++)if(o[q]){op++;if(D[q])used++}console.error(id,g.map.n,'chao usado',(100*used/op|0)+'%');out.push({W:W*2,H:H*2,o,D,cx:g.cx*2,cy:g.cy*2,e:(g.ent||g.gate.map(x=>({x,y:.6}))).map(e=>[e.x*2,e.y*2]),n:g.map.n})}
+require('fs').writeFileSync(process.argv[4],JSON.stringify(out));

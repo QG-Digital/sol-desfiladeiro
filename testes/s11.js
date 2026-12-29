@@ -1,5 +1,5 @@
 // cada habilidade solta de verdade no motor: erro, numero quebrado e forca
-for(const f of ['chars','skills','habil','maps','chefes','sim','feit'])try{require('../app/assets/'+f+'.js')}catch(e){if(f!=='chefes')throw e}
+for(const f of ['chars','skills','habil','maps','chefes','sim','feit','rotas'])try{require('../app/assets/'+f+'.js')}catch(e){if(f!=='chefes')throw e}
 const M=SIM,K=SKILLS.KIT,S=Object.assign(M.fresh(),{dif:1});const g=new M.Game(S);let er=[],nan=0,R=[];
 S.units=[];S.heq=[];S.tw=[];g.T=[];
 function limpa(){g.time=10;g.fur=0;for(let i=0;i<g.top;i++)if(g.t[i]){g.t[i]=0;g.free.push(i)}g.no=g.nu=0;g.top=0;g.P.length=0;g.Z.length=0;g.O.length=0;g.E.length=0;g.dead.length=0}

@@ -10,6 +10,14 @@ var TH={ // tom, escala, acordes (graus), andamento, batida, timbre da voz princ
  vulcao:{r:50,s:[0,1,3,5,7,8,10],p:[0,1,0,6,0,1,5,6],b:116,d:4,l:'palheta',k:76},
  pantano:{r:55,s:[0,2,3,5,7,9,10],p:[0,3,0,6,0,3,4,0],b:92,d:2,l:'alaude',k:87},
  ruinas:{r:60,s:[0,2,3,5,7,8,10],p:[0,5,2,6,0,5,3,4],b:90,d:1,l:'flauta',k:98},
+ cerejeira:{r:62,s:[0,2,3,7,8,12,14],p:[0,1,0,3,0,1,2,0],b:88,d:0,l:'alaude',k:131},
+ outono:{r:57,s:[0,2,3,5,7,9,10],p:[0,3,6,2,0,3,4,4],b:94,d:2,l:'alaude',k:142},
+ praia:{r:65,s:[0,2,4,5,7,9,11],p:[0,3,4,3,0,5,3,4],b:108,d:2,l:'palheta',k:153},
+ bosque:{r:64,s:[0,2,4,6,7,9,11],p:[0,1,0,4,0,1,5,4],b:86,d:0,l:'sino',k:164},
+ gruta:{r:59,s:[0,2,3,5,7,8,11],p:[0,3,5,4,0,5,3,4],b:78,d:1,l:'sino',k:175},
+ cemiterio:{r:50,s:[0,2,3,5,7,8,11],p:[0,5,3,4,0,1,4,0],b:76,d:0,l:'flauta',k:186},
+ savana:{r:60,s:[0,2,4,5,7,9,10],p:[0,6,0,3,0,6,3,4],b:118,d:3,l:'flauta',k:197},
+ templo:{r:67,s:[0,2,4,6,7,9,11],p:[0,4,5,1,0,2,3,4],b:82,d:1,l:'flauta',k:208},
  chefe:{r:50,s:[0,2,3,5,7,8,11],p:[0,0,5,4,0,3,5,4],b:138,d:5,l:'metal',k:109},
  eclipse:{r:48,s:[0,1,3,5,6,8,10],p:[0,1,0,4,0,5,1,4],b:146,d:5,l:'metal',k:120}};
 var DR=[ // 16 passos: tambor grave, estalo, chocalho
@@ -41,5 +49,5 @@ P.step=function(t,n,w){var s16=60/t.b/4,bar=Math.floor(n/16),st=n%16,B=bar%16,ch
 P.play=function(nm){if(this.nm===nm)return;var self=this,a=this.ac;if(this.nm&&!this.sw){this.sw=1;var v=this.lv||.0001;this.g.gain.setTargetAtTime(.0001,a.currentTime,.25);setTimeout(function(){self.sw=0;self.nm=self.want;self.st=0;self.nt=a.currentTime+.1;self.g.gain.setTargetAtTime(self.lv||.0001,a.currentTime,.3)},900);this.want=nm;return}this.want=nm;if(!this.sw){this.nm=nm;this.st=0;this.nt=a.currentTime+.1}};
 P.vol=function(v){this.lv=v;this.g.gain.setTargetAtTime(Math.max(.0001,v),this.ac.currentTime,.2)};
 P.tick=function(){var a=this.ac;if(a.state!=='running'||!this.nm||!(this.lv>0)||this.sw)return;if(this.nt<a.currentTime-.2)this.nt=a.currentTime+.08;var t=TH[this.nm];while(this.nt<a.currentTime+.45){this.step(t,this.st++,this.nt);this.nt+=60/t.b/4}};
-R.MUS={Player:Player,TH:TH,compose:compose,byTheme:['deserto','pedreira','floresta','calabouco','gelo','vulcao','pantano','ruinas']};
+R.MUS={Player:Player,TH:TH,compose:compose,byTheme:['deserto','pedreira','floresta','calabouco','gelo','vulcao','pantano','ruinas','cerejeira','outono','praia','bosque','gruta','cemiterio','savana','templo']};
 })(typeof window!=='undefined'?window:globalThis);

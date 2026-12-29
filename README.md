@@ -70,7 +70,17 @@ O sol tem lado e hora do dia, e a sombra acompanha. De noite e no calabouço, qu
 
 Cada ambiente tem bichos, plantas e construções próprios: camelo e ossada no deserto, veado e moinho na floresta, pinguim e iglu no gelo, jacaré e caldeirão no pântano. Os bichos fogem quando a briga chega perto.
 
-<div align="center"><img src="imagens/ambientes.png" alt="Os 8 ambientes do jogo" width="620"></div>
+<div align="center"><img src="imagens/ambientes.png" alt="Os 8 primeiros ambientes do jogo" width="620"></div>
+
+E agora são 16: chegaram Cerejeiras, Outono, Praia, Bosque Mágico, Cristais, Cemitério, Savana e Templo do Céu.
+
+<div align="center"><img src="imagens/ambientes-novos.png" alt="Os 8 ambientes novos" width="620"></div>
+
+### Eles vêm de todo lado
+
+As entradas são sorteadas a cada fase, em lados diferentes do mapa. A horda chega em bandos, e cada bando pega o seu caminho. Tem até bicho que se perde, para, olha em volta com um "?" na cabeça e só depois acha o castelo.
+
+<div align="center"><img src="imagens/rotas.png" alt="Antes todos usavam o mesmo caminho, agora usam vários" width="560"></div>
 
 ### Escolhe a dificuldade
 
@@ -139,7 +149,8 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 
 ## 🗺️ Tem mais
 
-- 600 mapas em 8 ambientes: 4.800 combinações, alguns gigantes
+- 1.200 mapas em 16 ambientes: 19.200 combinações, alguns gigantes
+- Entradas e caminhos sorteados: o mesmo mapa nunca joga igual
 - Mapa sorteado a cada fase: o que já caiu fica 30 fases sem voltar
 - Tu começa com 3 tropas e libera as outras vencendo fases
 - Poderes com brilho leve ou forte, tu escolhe nas Opções
@@ -171,6 +182,7 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e músic
 | `parts.js` | Texturas de fumaça, fogo e faísca |
 | `chefes.js` | Entrada e fala de cada chefe |
 | `habil.js` | Todas as habilidades: nome, frase e o que cada uma faz |
+| `rotas.js` | De onde a horda vem e que caminho cada bando pega |
 | `feit.js` | Motor das habilidades: o que voa, quica, prende e explode |
 | `skills.js` | Classe e elemento de cada personagem |
 | `rig.js` | Monta e anima os personagens |
