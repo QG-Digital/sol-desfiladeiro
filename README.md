@@ -26,6 +26,12 @@ A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas 
 
 <div align="center"><img src="imagens/batalha.gif" alt="Batalha no jogo" width="300"></div>
 
+### Visão do personagem
+
+Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela, a horda chegando e o paredão do lado. Arrasta pra olhar em volta. Se ela morrer, tu passa pra mais próxima. Funciona com todo personagem, do Guerreiro ao Dragão.
+
+<div align="center"><img src="imagens/visao.gif" alt="Batalha vista pelos olhos de cinco personagens" width="270"></div>
+
 ### Os chefes
 
 Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro quebra o gelo. Com a câmera seguindo a batalha, ela vai direto nele.
@@ -46,7 +52,19 @@ Cada bicho cai do jeito dele:
 - **Espírito:** se apaga
 - **Pancada forte sem matar:** o personagem voa longe, cai e levanta
 
-O castelo e as torres também caem aos pedaços. De noite, quem ilumina a briga é a tocha, a bola de fogo e a magia.
+O castelo e as torres também caem aos pedaços. 
+
+### Luz de verdade
+
+O sol tem lado e hora do dia, e a sombra acompanha. De noite e no calabouço, quem ilumina é a tocha, o cristal, a lava e a magia, e cada um joga sombra pro lado contrário. Água, gelo e chão molhado refletem.
+
+<div align="center"><img src="imagens/luz.png" alt="Tocha no calabouço, sombra no gelo e reflexo na água" width="560"></div>
+
+### Lugares vivos
+
+Cada ambiente tem bichos, plantas e construções próprios: camelo e ossada no deserto, veado e moinho na floresta, pinguim e iglu no gelo, jacaré e caldeirão no pântano. Os bichos fogem quando a briga chega perto.
+
+<div align="center"><img src="imagens/ambientes.png" alt="Os 8 ambientes do jogo" width="620"></div>
 
 ### Escolhe a dificuldade
 
@@ -107,7 +125,7 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 
 ## 🗺️ Tem mais
 
-- 600 mapas em 8 ambientes: 4.800 combinações, alguns bem grandes
+- 600 mapas em 8 ambientes: 4.800 combinações, alguns gigantes
 - Mapa sorteado a cada fase: o que já caiu fica 30 fases sem voltar
 - Tu começa com 3 tropas e libera as outras vencendo fases
 - Poderes com brilho leve ou forte, tu escolhe nas Opções

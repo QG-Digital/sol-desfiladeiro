@@ -102,14 +102,15 @@ function fresh(){return{v:2,cards:start(),seen:{},fix:null,fixT:null,tw:[],world
 function start(){var o={};['guerreiro','arqueiro','maga'].forEach(k=>o[k]={lv:1,n:0});return o}
 var SPD=.5,FIRST=['valquiria','granadeiro','metralha','ninja','choque','chamas','bombinha'];
 // dificuldade: vida e dano da horda, almas, coroas
-var DF=[{n:'Fácil',x:'Pra curtir a história e ver o sangue voar',hp:.8,dm:.75,g:1,b:.8,s:.8,c:.9,k:'pivete'},{n:'Normal',x:'A horda morde. Tu vai perder umas e voltar mais forte',hp:1.4,dm:1.3,g:1.025,b:1.3,s:1,c:1,k:'orc'},{n:'Difícil',x:'Cada torre conta. 50% mais almas',hp:1.9,dm:1.6,g:1.045,b:1.9,s:1.5,c:1.3,k:'grandao'},{n:'Impossível',x:'O Eclipse riu quando leu isso. O dobro de almas',hp:2.7,dm:2.1,g:1.07,b:2.6,s:2,c:1.8,k:'eclipse'}],dfOf=S=>DF[S.dif==null?1:S.dif];
+var DF=[{n:'Fácil',x:'Pra curtir a história e ver o sangue voar',hp:.8,dm:.75,g:1,b:.8,s:.8,c:.9,k:'pivete'},{n:'Normal',x:'A horda morde. Tu vai perder umas e voltar mais forte',hp:1.55,dm:1.45,g:1.03,b:1.3,s:1,c:1,k:'orc'},{n:'Difícil',x:'Cada torre conta. 50% mais almas',hp:2.3,dm:1.9,g:1.05,b:1.9,s:1.5,c:1.3,k:'grandao'},{n:'Impossível',x:'O Eclipse riu quando leu isso. O dobro de almas',hp:3.3,dm:2.6,g:1.075,b:2.6,s:2,c:1.8,k:'eclipse'}],dfOf=S=>DF[S.dif==null?1:S.dif];
 function fixSave(S){if(S.v<2||!S.cards||!Object.keys(S.cards).length){S.v=2;S.cards=start();if(S.heroes.sol&&S.heroes.sol.lv===1&&!S.heroes.sol.n){delete S.heroes.sol;S.heq=S.heq.filter(k=>k!=='sol')}S.seen=S.seen||{};S.fix=null}S.units.forEach(u=>{if(!UN[u.k])u.k='guerreiro';if(!S.cards[u.k])S.cards[u.k]={lv:1,n:0}});S.heq=S.heq.filter(k=>HE[k]);for(var oh in S.heroes)if(!HE[oh]){S.gems+=100*S.heroes[oh].lv;delete S.heroes[oh]}if(!S.tw)S.tw=[];if(!S.rw&&S.level>1)S.rw=S.level-1;if((S.rmax||1)<S.level)S.rmax=S.level;if(S.towers&&Object.keys(S.towers).length){for(var ot in S.towers)S.gems+=100*S.towers[ot].lv}S.towers={};S.teq=[];delete S.boost;delete S.bcd;['cash','run','crowns','gems'].forEach(k=>{if(!isFinite(S[k]))S[k]=0});return S}
 var up=(S,k)=>UP[k].f(S.up[k]||0);
 var SLP=[0,60,600,5200,45000,4e5,3.6e6],SLM=[1,3.2,10,32,105,340,1100];
 var star=lv=>Math.floor(lv/25);
-function price(u,i){return (i?SLP[i]*.16:4)*Math.pow(1.085,u.lv-1)}
-function priceN(u,i,n){return price(u,i)*(Math.pow(1.085,n)-1)/.085}
-function maxN(S,i){var u=S.units[i],p=price(u,i);return Math.max(0,Math.floor(Math.log(S.cash*.085/p+1)/Math.log(1.085)+1e-9))}
+var PRG=1.1;
+function price(u,i){return (i?SLP[i]*.16:4)*Math.pow(PRG,u.lv-1)}
+function priceN(u,i,n){return price(u,i)*(Math.pow(PRG,n)-1)/(PRG-1)}
+function maxN(S,i){var u=S.units[i],p=price(u,i);return Math.max(0,Math.floor(Math.log(S.cash*(PRG-1)/p+1)/Math.log(PRG)+1e-9))}
 function bonus(S){var b=1;[['heroes',HE],['skills',SK]].forEach(function(q){for(var k in S[q[0]])b+=RAR[q[1][k].r].b*(1+.25*(S[q[0]][k].lv-1))*.6});return b}
 function uDmg(S,i){var u=S.units[i];return SLM[i]*Math.pow(1.5,star(u.lv))*Math.pow(1.6,S.path[u.k]||0)*(1+.2*((S.cards[u.k]||{lv:1}).lv-1))*bonus(S)*EVD[evo(S,u.k)]*mods(S).dmg*(mods(S).ud[i]||1)}
 // EVOLUCAO: 3 degraus por personagem, pra sempre. pede nivel e gemas
@@ -118,7 +119,7 @@ var evo=(S,k)=>S.evo&&S.evo[k]||0;
 function evoAt(S,k){if(HE[k])return S.heroes[k]?S.heroes[k].lv:0;var m=S.mlv&&S.mlv[k]||0;S.units.forEach(u=>{if(u.k===k)m=Math.max(m,u.lv)});return m}
 function evoNext(S,k){var s=evo(S,k);if(s>2)return null;var r=(HE[k]?EVQ:EVR)[s],l=evoAt(S,k);return{s:s+1,lv:r.lv,g:r.g,at:l,ok:l>=r.lv&&S.gems>=r.g&&(HE[k]?!!S.heroes[k]:!!S.cards[k])}}
 function evolve(S,k){var n=evoNext(S,k);if(!n||!n.ok)return false;S.gems-=n.g;(S.evo=S.evo||{})[k]=n.s;touch();return true}
-function uRate(S,i){var u=S.units[i];return (i?.55:1.1)*(1+.075*(u.lv-1))*up(S,'rate')*mods(S).rate}
+function uRate(S,i){var u=S.units[i];return (i?.42:.85)*(1+.035*(u.lv-1))*up(S,'rate')*mods(S).rate}
 var pathP=l=>Math.round(12*Math.pow(1.38,l));
 function buy(S,i,n){n=n||1;if(n==='max')n=maxN(S,i);if(n<1)return false;var p=priceN(S.units[i],i,n);if(S.cash<p*.99999)return false;S.cash=Math.max(0,S.cash-p);S.units[i].lv+=n;S.mlv=S.mlv||{};S.mlv[S.units[i].k]=Math.max(S.mlv[S.units[i].k]||0,S.units[i].lv);return true}
 function mkOffer(S){var l=Object.keys(S.cards).filter(k=>UN[k]&&!S.units.some(u=>u.k===k)),o=[];while(o.length<3&&l.length)o.push(l.splice(Math.random()*l.length|0,1)[0]);S.offer=o}
@@ -278,6 +279,8 @@ G.hurt=function(i,d,src){var g=this;if(!g.t[i])return;if(g.t[i]===1){var m=mods(
  else if(g.sl[i]>=10){g.hcd[g.sl[i]-10]=8*mods(g.S).hcd}
  g.kill(i)};
 var KT=1.05;
+// ficou dentro da parede: volta pro chao livre mais perto
+G.solta=function(i){var g=this,x=g.x[i],y=g.y[i];for(var r=.5;r<7;r+=.5)for(var a=0;a<12;a++){var u=x+Math.cos(a*.5236)*r,v=y+Math.sin(a*.5236)*r;if(u>1&&v>1&&u<g.W-1&&v<g.H-1&&g.sample(u,v)<-.5){g.x[i]=g.px[i]=u;g.y[i]=g.py[i]=v;g.kx[i]=g.ky[i]=0;return}}if(g.t[i]===2){g.x[i]=g.px[i]=g.cx;g.y[i]=g.py[i]=g.cy+2.4}};
 G.launch=function(i,p){var g=this;if(g.tkd<1||g.gl[i]||g.fz[i]>g.time||g.sl[i]>=10&&Math.random()<.6)return;g.tkd--;var dx=g.x[i]-g.sx,dy=g.y[i]-g.sy,l=Math.hypot(dx,dy);if(l<.05){dx=Math.random()-.5;dy=g.t[i]===1?-1:1;l=Math.hypot(dx,dy)}var v=(p||1)*(9+Math.random()*8)/(1+g.r[i]*.8);g.kx[i]+=dx/l*v;g.ky[i]+=dy/l*v;g.kd[i]=KT;g.stun[i]=Math.max(g.stun[i],KT);g.lock[i]=0;g.an[i]=0;g.ev({e:'voa',x:g.x[i],y:g.y[i],i:i,dx:dx/l,dy:dy/l,r:g.r[i]})};
 // finalizacao: chance pequena de o golpe que mata virar cena
 var noF=k=>k==='sol'||k==='eclipse'||HE[k]&&HE[k].sol||OR[k]&&OR[k].c0!=null&&CHR[OR[k].c0].n.indexOf('Sol ')===0;
@@ -415,7 +418,7 @@ G.all=function(t,f){for(var i=0;i<this.top;i++)if(this.t[i]===t)f(i)};
 G.unit=function(s,k,y,m){var g=this,S=g.S,u=UN[k],p=uDmg(S,s)*(m||1),M0=mods(S),eh=EVH[evo(S,k)]/Math.pow(EVD[evo(S,k)],.92),z;z=g.add(2,k,g.cx+Math.random()*2.4-1.2,g.cy+2.2+Math.random()*.5,{hp:eh*u.hp*Math.pow(p/M0.dmg/(M0.ud[s]||1),.92)*M0.hp*(M0.uh[s]||1)*Math.pow(M0.dmg*(M0.ud[s]||1),.35),d:u.d*p,ez:evo(S,k),r:(u.r||.42)*(1+M0.big*.22)*(1+.05*evo(S,k)),sp:u.sp*g.map.sp*up(S,'move')*M0.usp,rg:u.rg,as:u.as*up(S,'aspd')*M0.aspd,sl:s});if(z>=0&&M0.shld)g.sh[z]=g.mh[z]*M0.shld;return z};
 G.orc=function(k,as){var g=this,o0=OR[k],o=as?Object.assign({},OR[as],{rg:0}):o0,l=g.level,bs=o.r>1.5,x=g.gate[(bs?g.gate.length/2:Math.random()*g.gate.length)|0],y0=.6+Math.random()*1.5;if(bs){y0=1;for(var bn=0;bn<60&&(bn<22||y0<11);bn++){var bc=g.cell(x,y0)*2;x+=g.fo[bc]*.4;y0+=g.fo[bc+1]*.4}}var ez=0,ep=bs?.5:l>5||zi(g.S)?.03+Math.min(.22,l*.006+zi(g.S)*.03):0;if(k!=='eclipse'&&Math.random()<ep){ez=1;if(l+zi(g.S)*8>14&&Math.random()<.3)ez=2;if(l+zi(g.S)*8>26&&Math.random()<.25)ez=3}return g.add(1,k,x+Math.random()*.6-.3,y0,{ez:ez,hp:(bs?1+.12*ez:Math.pow(1.5,ez))*orcHp(g.S,l)*o.hp*(bs?(g.guard?2.2:1):1)*(g.evn==='gigantes'?2.2:1),d:orcDm(g.S,l)*o.d*(bs?1:Math.pow(1.22,ez))*(g.evn==='noite'?1.25:1),r:o.r*(1+.06*ez)*(bs&&g.guard?1.15:1),sp:o.sp*(.9+Math.random()*.25)*(1+Math.min(.5,l*.012))*g.map.sp*mods(g.S).espd,rg:o.rg||1.05+o.r*.6,as:.9})};
 G.step=function(){var g=this,CW=g.CW,CH=g.CH,W=g.W,H=g.H,S=g.S,i,j,q,dt=DT;g.time+=dt;g.tick++;
- if(g.state!=='go'){g.wait-=dt;if(g.wait<=0)g.load(S.ecl?20:g.next);}
+ if(g.state!=='go'){g.wait-=dt;if(g.wait<=0){g.load(S.ecl?20:g.next);return}}
  var go=g.state==='go';g.tok[1]=Math.min(5,g.tok[1]+dt*9);g.tok[2]=Math.min(5,g.tok[2]+dt*10);g.tk2[1]=Math.min(2.5,g.tk2[1]+dt*1.3);g.tk2[2]=Math.min(2.5,g.tk2[2]+dt*1.5);if(g.tf>0)g.tf-=dt;for(var mi=g.M.length-1;mi>=0;mi--){var mn=g.M[mi];mn.l-=dt;if((g.tick+mi)%4===0&&g.near(3-mn.t,mn.x,mn.y,1.1)>=0){g.ev({e:'s1',p:'estouro',el:mn.el,x:mn.x,y:mn.y,r:2.2});g.sboom(g.t[mn.own]===mn.t?mn.own:PH,3-mn.t,mn.x,mn.y,2.2,mn.d,mn.el,4);g.areaT(3-mn.t,mn.x,mn.y,2.2,j=>g.stn(j,.9));mn.l=0}if(mn.l<=0)g.M.splice(mi,1)}
  // bichos entrando
  if(go&&g.out<g.total){g.oacc+=dt*Math.min(60,Math.max(6,g.total/(20+g.level*1.6)));var cap=(g.opt.cap||1200)*[1,1.1,1.3,1.5][g.map.s];while(g.oacc>=1&&g.out<g.total){g.oacc--;if(g.no>=cap){g.oacc=0;break}g.out++;var k='norm',l=g.level,r=Math.random();
@@ -424,7 +427,7 @@ G.step=function(){var g=this,CW=g.CW,CH=g.CH,W=g.W,H=g.H,S=g.S,i,j,q,dt=DT;g.tim
   else if(l>=13&&r<.012)k='elite';else if(l>=9&&r<.022)k='grandao';else if(l>=4&&r<.055)k='big';else if(l>=11&&r<.075)k='heal';else if(l>=7&&r<.17)k='tank';else if(l>=5&&r<.28)k='range';else if(l>=3&&r<.42)k='fast';
   var Q=g.cast_[k];if(k==='elite')Q=g.cast_.fast.concat(g.cast_.tank);if(k==='grandao')Q=g.cast_.big;var kk0=Q?Q[Math.random()*Q.length|0]:k;var bi0=g.orc(kk0,k==='elite'?'elite':k==='grandao'?'grandao':0);if(k==='boss')g.ev({e:'boss',k:kk0,g:g.guard?1:0,i:bi0});if(bi0<0){g.out--;break}}}
  // tropas entrando (acima do teto elas viram tropa mais forte, pra não travar o celular)
- if(go){var tot=0;for(i=0;i<S.units.length;i++)tot+=uRate(S,i);var mx=[13,15,19,24][g.map.s],b=Math.max(1,tot/mx);while(g.acc.length<S.units.length)g.acc.push(0);for(i=0;i<S.units.length;i++){g.acc[i]+=uRate(S,i)/b*dt;while(g.acc[i]>=1){g.acc[i]--;if(g.nu<(g.opt.ucap||260)*[1,1.25,1.6,2][g.map.s])g.unit(i,S.units[i].k,0,b)}}
+ if(go){var tot=0;for(i=0;i<S.units.length;i++)tot+=uRate(S,i);var mx=[6,7,9,11][g.map.s],b=Math.max(1,tot/mx);while(g.acc.length<S.units.length)g.acc.push(0);for(i=0;i<S.units.length;i++){g.acc[i]+=uRate(S,i)/b*dt;while(g.acc[i]>=1){g.acc[i]--;if(g.nu<Math.min(150,g.opt.ucap||150)*[1,1.2,1.5,1.8][g.map.s])g.unit(i,S.units[i].k,0,b)}}
   for(i=0;i<S.heq.length;i++){var hi=g.hid[i];if(hi!=null&&g.t[hi]===2&&g.sl[hi]===10+i&&g.k[hi]===S.heq[i])continue;g.hcd[i]-=dt;if(g.hcd[i]<=0){var h=HE[S.heq[i]],u=AT[h.base],p=0;for(q=0;q<S.units.length;q++)p=Math.max(p,uDmg(S,q));var hz=evo(S,S.heq[i]);p*=EVD[hz]*h.m*.5*Math.pow(1.2,S.heroes[S.heq[i]].lv-1)*mods(S).hero;g.hid[i]=g.add(2,S.heq[i],g.cx,g.cy+2.4,{hp:u.hp*Math.pow(p,.92)*4,d:u.d*p,r:.62,sp:u.sp*.95*g.map.sp,rg:u.rg*1.1,as:u.as*up(S,'aspd'),sl:10+i,ez:hz});g.ev({e:'hero',k:S.heq[i]})}}}
  // grades
  g.hd[0].fill(-1);g.hd[1].fill(-1);while(g.top>0&&!g.t[g.top-1])g.top--;
@@ -434,7 +437,7 @@ G.step=function(){var g=this,CW=g.CW,CH=g.CH,W=g.W,H=g.H,S=g.S,i,j,q,dt=DT;g.tim
  for(i=g.Z.length-1;i>=0;i--){var z=g.Z[i];z.t-=dt;if(z.t>0)continue;if(z.fn){g.Z.splice(i,1);z.fn();continue}g.sx=z.x||0;g.sy=(z.y||0)+1;g.wh={rain:'shot',bolt:'zap',sunwave:'fire'}[z.k]||'blast';g.Z.splice(i,1);if(z.re){var c=g.dense();if(c){z.x=c[0]+Math.random()*4-2;z.y=c[1]+Math.random()*4-2}}g.ev({e:z.k,x:z.x,y:z.y,r:z.r});
   if(z.k==='sunwave')g.all(1,j=>{g.burn[j]=2;g.bd[j]=z.d*.2;g.hurt(j,z.d,'a')});else if(z.k==='bolt')g.area(z.x,z.y,z.r,j=>{g.stun[j]=1.2;g.hurt(j,z.d,'a')});else if(z.k==='rain')g.area(z.x,z.y,z.r,j=>g.hurt(j,z.d,'r'));else g.boom(z.x,z.y,z.r,z.d,7)}
  // agentes
- g.tkd=Math.min(4,g.tkd+dt*5);for(i=0;i<g.top;i++){var t=g.t[i];if(!t)continue;g.ak=i;if(g.kd[i]>0)g.kd[i]-=dt;var x=g.x[i],y=g.y[i];g.px[i]=x;g.py[i]=y;if(g.hit[i])g.hit[i]--;if(g.down[i]>0)g.down[i]-=dt;if(g.fu[i]>0)g.fu[i]-=dt;if(g.hs[i]>0)g.hs[i]-=dt;if(g.jt[i]>0)g.jt[i]-=dt;if(g.gd[i]>0)g.gd[i]-=dt;if(g.iv[i]>0)g.iv[i]-=dt;if(g.rgn[i]>0){g.rgn[i]-=dt;g.hp[i]=Math.min(g.mh[i],g.hp[i]+g.mh[i]*KIT[g.k[i]].k[0].v/300*dt)}if((g.tick+i)%10===0&&KIT[g.k[i]].st&&g.near(3-t,x,y,4.5)>=0){if(!(g.gd[i]>0))g.ev({e:'s1',p:'guarda',el:KIT[g.k[i]].e,x:x,y:y,i:i});g.gd[i]=1.1}if(g.ttl[i]>0&&(g.ttl[i]-=dt)<=0){g.ev({e:'sk',p:'some',el:KIT[g.k[i]].e,x:x,y:y});g.kill(i);continue}if(g.av[i]>0&&(g.av[i]-=dt)<=0){g.r[i]/=1.45;g.mh[i]/=1.6;g.hp[i]=Math.min(g.hp[i],g.mh[i])}
+ g.tkd=Math.min(4,g.tkd+dt*5);for(i=0;i<g.top;i++){var t=g.t[i];if(!t)continue;g.ak=i;if(g.kd[i]>0)g.kd[i]-=dt;if((g.tick+i)%10===0&&g.sample(g.x[i],g.y[i])>.25)g.solta(i);var x=g.x[i],y=g.y[i];g.px[i]=x;g.py[i]=y;if(g.hit[i])g.hit[i]--;if(g.down[i]>0)g.down[i]-=dt;if(g.fu[i]>0)g.fu[i]-=dt;if(g.hs[i]>0)g.hs[i]-=dt;if(g.jt[i]>0)g.jt[i]-=dt;if(g.gd[i]>0)g.gd[i]-=dt;if(g.iv[i]>0)g.iv[i]-=dt;if(g.rgn[i]>0){g.rgn[i]-=dt;g.hp[i]=Math.min(g.mh[i],g.hp[i]+g.mh[i]*KIT[g.k[i]].k[0].v/300*dt)}if((g.tick+i)%10===0&&KIT[g.k[i]].st&&g.near(3-t,x,y,4.5)>=0){if(!(g.gd[i]>0))g.ev({e:'s1',p:'guarda',el:KIT[g.k[i]].e,x:x,y:y,i:i});g.gd[i]=1.1}if(g.ttl[i]>0&&(g.ttl[i]-=dt)<=0){g.ev({e:'sk',p:'some',el:KIT[g.k[i]].e,x:x,y:y});g.kill(i);continue}if(g.av[i]>0&&(g.av[i]-=dt)<=0){g.r[i]/=1.45;g.mh[i]/=1.6;g.hp[i]=Math.min(g.hp[i],g.mh[i])}
   if(g.burn[i]>0){g.burn[i]-=dt;g.hp[i]-=g.bd[i]*dt}if(g.hp[i]<=0){g.hurt(i,1,'b');continue}
   var vx=0,vy=0,stop=false;
   if(g.stun[i]>0)g.stun[i]-=dt;else if(g.lock[i]>0)g.lock[i]-=dt;else{

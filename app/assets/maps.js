@@ -1,6 +1,6 @@
 (function(R){'use strict';
 // 600 mapas gerados por semente: o mesmo numero da sempre o mesmo mapa
-var SZ=[{n:'Pequeno',w:45,h:64,sp:1,mul:1},{n:'Médio',w:64,h:90,sp:1.25,mul:1.15},{n:'Grande',w:96,h:136,sp:1.7,mul:1.4},{n:'Gigante',w:143,h:202,sp:2.3,mul:1.8}];
+var SZ=[{n:'Pequeno',w:54,h:78,sp:1.15,mul:1},{n:'Médio',w:80,h:114,sp:1.5,mul:1.15},{n:'Grande',w:122,h:174,sp:2.05,mul:1.4},{n:'Gigante',w:184,h:262,sp:2.8,mul:1.8}];
 var TOTAL=600;
 function rng(s){s=(s*2654435761)>>>0||1;return function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 var C=(a,b,c,d,r)=>[0,a,b,c,d,r],B=(x,y,w,h)=>[1,x,y,w,h],O=(x,y,rad,hw)=>[2,x,y,rad,hw];
@@ -14,8 +14,8 @@ var GEN=[
   for(i=0;i<n;i++){var A=L[i],Bb=L[i+1],used={};A.forEach((a,x)=>{var t=Math.min(Bb.length-1,Math.floor((x+.5)/A.length*Bb.length));con(a,Bb[t]);used[t]=1;if(Bb.length>1&&r()<.45){var u=t+(r()<.5?-1:1);if(Bb[u]){con(a,Bb[u]);used[u]=1}}});Bb.forEach((b,x)=>{if(!used[x])con(A[Math.min(A.length-1,Math.floor((x+.5)/Bb.length*A.length))],b)});if(i>0&&r()<.5&&A.length>1){j=Math.floor(r()*(A.length-1));m.o.push(C(A[j][0],A[j][1],A[j+1][0],A[j+1][1],R*.9))}}
   var z=L[n][0];m.o.push(C(z[0],z[1],z[0],H+4,R+1.5));m.gates=L[0].map(a=>a[0]);L.slice(1,n).forEach(w=>w.forEach(a=>{if(r()<.3)m.o.push(C(a[0],a[1],a[0],a[1]+.1,R*1.6))}))},
  function(m,r,W,H,s){ // serpente
-  var a,R=4.3+r()*1.1,v=r()<.5,p=[],i,n,f=r()<.5;if(v){n=Math.max(3,Math.floor((W-6)/(R*2+3+r()*3)));if(n%2===0)n--;var st=(W-2*R-4)/(n-1),t=R+4,b=H-R-12;for(i=0;i<n;i++){var x=R+2+st*i,dn=i%2===0;p.push([x,i===0?-4:dn?t:b],[x,i===n-1?H+4:dn?b:t])}if(f)p=p.map(a=>[W-a[0],a[1]])}
-  else{n=Math.max(2,Math.floor((H-26)/(R*2+3.4+r()*4)));st=(H-24)/n;p.push([f?W-R-3:R+3,-4]);for(i=0;i<=n;i++){var y=R+3+st*i,l=(i%2===0)!==f;p.push([l?R+3:W-R-3,y],[l?W-R-3:R+3,y])}var q=p[p.length-1];p.push([q[0],H-10],[W/2,H-8],[W/2,H+4])}
+  var a,R=4.3+r()*1.1+(s>1?s*.7:0),v=r()<.5,p=[],i,n,f=r()<.5;if(v){n=Math.max(3,Math.min([9,7,5,5][s],Math.floor((W-6)/(R*2+3+r()*3))));if(n%2===0)n--;var st=(W-2*R-4)/(n-1),t=R+4,b=H-R-12;for(i=0;i<n;i++){var x=R+2+st*i,dn=i%2===0;p.push([x,i===0?-4:dn?t:b],[x,i===n-1?H+4:dn?b:t])}if(f)p=p.map(a=>[W-a[0],a[1]])}
+  else{n=Math.max(2,Math.min([9,7,6,6][s],Math.floor((H-26)/(R*2+3.4+r()*4))));st=(H-24)/n;p.push([f?W-R-3:R+3,-4]);for(i=0;i<=n;i++){var y=R+3+st*i,l=(i%2===0)!==f;p.push([l?R+3:W-R-3,y],[l?W-R-3:R+3,y])}var q=p[p.length-1];p.push([q[0],H-10],[W/2,H-8],[W/2,H+4])}
   line(m.o,p,R);m.gates=[p[0][0]];for(i=1+(r()*2|0);i<p.length-1;i+=1+(r()*3|0)){var pp=p[i],tt=r();a=p[i+1];m.o.push(C(pp[0]+(a[0]-pp[0])*tt,pp[1]+(a[1]-pp[1])*tt,pp[0]+(a[0]-pp[0])*tt,pp[1]+(a[1]-pp[1])*tt+.1,R+.8+r()*2.4))}if(s>0&&r()<.7){var k=1+Math.floor(r()*s);for(i=0;i<k;i++){a=p[1+Math.floor(r()*(p.length-3))];m.o.push(C(a[0],-4,a[0],Math.max(a[1],6),R*.95));m.gates.push(a[0])}}},
  function(m,r,W,H,s){ // campo aberto com pedras
   m.o.push(B(W/2,H/2,W/2-2-r()*W*.08,H/2+6));var n=[4,8,16,34][s]+Math.floor(r()*4),i,t=0,P=[];while(P.length<n&&t++<400){var rad=2.4+r()*(s>1?6:3.4),x=6+r()*(W-12),y=12+r()*(H-30);if(P.every(q=>Math.hypot(q[0]-x,q[1]-y)>q[2]+rad+7.5)){P.push([x,y,rad]);m.h.push(r()<.4?B(x,y,rad,rad*(.6+r()*.9)):C(x-rad*.4,y,x+rad*.4,y+rad*(r()-.3),rad*.8))}}m.gates=null},
