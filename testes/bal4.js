@@ -1,4 +1,4 @@
-require('../app/assets/chars.js');require('../app/assets/skills.js');require('../app/assets/maps.js');require('../app/assets/sim.js');
+require('../app/assets/chars.js');require('../app/assets/skills.js');try{require('../app/assets/habil.js')}catch(e){}require('../app/assets/maps.js');require('../app/assets/sim.js');try{require('../app/assets/feit.js')}catch(e){}
 const M=SIM,S=Object.assign(M.fresh(),{dif:+(process.env.DIF||1)}),mins=+process.argv[2]||60,V=process.argv[3];if(process.env.LOAD)Object.assign(S,JSON.parse(require('fs').readFileSync(process.env.LOAD)));const g=new M.Game(S);S.auto=true;g.opt.cap=500;g.opt.ucap=150;
 let t0=Date.now(),wins=0,lose=0,sinceUp=0,best=0,pr=0,last='',log=[];
 const spend=()=>{let ok=1;while(ok){ok=0;for(const k of ['slot','dano','vida','cash','rate','aspd','base'])if(M.buyUp(S,k))ok=1;if(M.buyPath(S,'guerreiro'))ok=1;for(const k in M.TU)if(M.buyTree(S,k))ok=1;const l=Object.keys(M.TR).sort((a,b)=>M.trP(a,S.tree[a]||0)-M.trP(b,S.tree[b]||0));if(M.buyTree(S,l[0]))ok=1;}

@@ -90,15 +90,23 @@ Cada ambiente tem bichos, plantas e construções próprios: camelo e ossada no 
 
 ## 🧙 Os personagens
 
-São **350**, e cada um luta do jeito dele: tanque se protege, curandeiro cura, espadachim atravessa a fila, mago joga bola de fogo. Os 350 também aparecem do lado de lá.
+São **350**, e cada um luta do jeito dele. Os 350 também aparecem do lado de lá.
 
-- **Tropas comuns:** uma habilidade própria, que combina com o papel dela
-- **Super tropas e chefes:** 3 habilidades e uma ultimate
-- **19 heróis:** poderes que só eles têm, como parar o tempo ou passar inimigo pro teu lado, e um bônus pro exército inteiro
+### As habilidades
+
+São **mais de 500, nenhuma repetida**, cada uma com nome, história e objeto próprios. A Torre de Cerco derruba a escada em cima da fila. A Bruxa do Pântano transforma inimigo em sapo. A Deusa do Abismo prende gente em bolha, sobe e solta. A Capitã Pirata atravessa o campo com um navio fantasma.
+
+<div align="center"><img src="imagens/habilidades.gif" alt="Sete habilidades vistas de cima e em cinema" width="264"></div>
+
+O objeto aparece na mão de quem vai soltar, o corpo prepara o golpe e só depois a habilidade sai. Vista pelos olhos do personagem, ela vira cena de cinema.
+
+- **Tropas comuns:** uma habilidade própria
+- **Super tropas, heróis e chefes:** 3 habilidades e uma ultimate que junta de 2 a 4 golpes seguidos. Várias têm uma que dispara sozinha: quando apanha, quando derruba alguém ou a cada tantos ataques
+- **19 heróis:** além disso, um bônus pro exército inteiro
 
 ### Evoluções
 
-Cada personagem evolui até 3 vezes. O Guerreiro vira Guerreiro Superior, depois Oficial, depois Lendário, e muda de armadura, tamanho e força. As criaturas têm nomes e visuais próprios.
+Cada personagem evolui até 3 vezes, e as habilidades mudam junto: primeiro ficam maiores, depois ganham o elemento dele, e na última repetem de graça. O Guerreiro vira Guerreiro Superior, depois Oficial, depois Lendário, e muda de armadura, tamanho e força. As criaturas têm nomes e visuais próprios.
 
 ### As Sols
 
@@ -162,7 +170,9 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e músic
 | `cenario.js` | Terreno, árvores e enfeites em 3D |
 | `parts.js` | Texturas de fumaça, fogo e faísca |
 | `chefes.js` | Entrada e fala de cada chefe |
-| `skills.js` | Classe e habilidades de cada personagem |
+| `habil.js` | Todas as habilidades: nome, frase e o que cada uma faz |
+| `feit.js` | Motor das habilidades: o que voa, quica, prende e explode |
+| `skills.js` | Classe e elemento de cada personagem |
 | `rig.js` | Monta e anima os personagens |
 | `maps.js` | Cria os mapas |
 | `story.js` | Abertura e história em desenho |
