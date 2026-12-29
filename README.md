@@ -32,6 +32,10 @@ Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela
 
 <div align="center"><img src="imagens/visao.gif" alt="Batalha vista pelos olhos de cinco personagens" width="270"></div>
 
+Quem tu tá vendo luta como em filme: combo, câmera lenta e finalização bem mais vezes. O guerreiro arranca a coluna, o lobo morde e sacode, o dragão cospe fogo e bate com o rabo, o mago junta a magia nas mãos. Cada um dos 19 heróis tem uma cena só dele. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
+
+<div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com seis personagens" width="264"></div>
+
 ### Os chefes
 
 Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro quebra o gelo. Com a câmera seguindo a batalha, ela vai direto nele.
