@@ -82,6 +82,12 @@ As entradas são sorteadas a cada fase, em lados diferentes do mapa. A horda che
 
 <div align="center"><img src="imagens/rotas.png" alt="Antes todos usavam o mesmo caminho, agora usam vários" width="560"></div>
 
+### Cada tropa no seu nível
+
+Trocou o guerreiro pela valquíria? Ela começa no nível 1, e o guerreiro guarda o nível dele pra quando tu quiser de volta. As tropas fortes custam mais pra contratar e pra subir, mas um dragão no nível 1 já bate muito mais que um guerreiro no 100.
+
+<div align="center"><img src="imagens/troca.png" alt="Tela de trocar tropa, com nível e preço de cada uma" width="620"></div>
+
 ### Escolhe a dificuldade
 
 <div align="center"><img src="imagens/dificuldade.png" alt="Tela com Fácil, Normal, Difícil e Impossível" width="230"></div>
