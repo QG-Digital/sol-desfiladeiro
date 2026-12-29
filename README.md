@@ -32,7 +32,9 @@ Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela
 
 <div align="center"><img src="imagens/visao.gif" alt="Batalha vista pelos olhos de cinco personagens" width="270"></div>
 
-Quem tu tá vendo luta como em filme: combo, câmera lenta e finalização bem mais vezes. O guerreiro arranca a coluna, o lobo morde e sacode, o dragão cospe fogo e bate com o rabo, o mago junta a magia nas mãos. Cada um dos 19 heróis tem uma cena só dele. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
+Quem tu tá vendo luta como em filme, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
+
+Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 19 heróis tem duas cenas só dele. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
 
 <div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com seis personagens" width="264"></div>
 
@@ -44,7 +46,7 @@ Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro
 
 ### As finalizações
 
-Qualquer personagem tem uma chance pequena de terminar a luta com um golpe especial. São 20: arrancar a cabeça, partir ao meio, empalar, congelar e quebrar, virar luz. A câmera chega perto pra mostrar.
+Qualquer personagem tem uma chance pequena de terminar a luta com um golpe especial. Cada personagem monta a dele com o corpo e a arma que tem: empalar e erguer, partir ao meio, engolir, congelar e quebrar, queimar até o osso. A câmera chega perto pra mostrar.
 
 <div align="center"><img src="imagens/finalizacoes.gif" alt="Seis finalizações diferentes e o castelo desmoronando" width="400"></div>
 

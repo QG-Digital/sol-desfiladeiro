@@ -284,7 +284,7 @@ function fq(sp,x,y,w,h,rot,col,al,fl,mir){var s=SP[sp];if(!s||w>26||h>30||al<=.0
  var dx=x-FP.x,dz=z-FP.z,ds=Math.hypot(dx,dz);if(ds>FP.fog*1.1)return;if(!ch&&dx*FF[0]+dz*FF[2]<.12&&w<8)return;
  if(ch){H=.035+(nfq%40)*.0011;for(i=0;i<4;i++){var u=i&1?a:-a,v=i&2?b:-b;P.push(x+u*ca-v*sa,H,z+u*sa+v*ca)}}
  else if(FITA.test(sp)&&(sp!=='white'||rot&&w>h*1.6)){if(ds<1.4+w*.3)return;H=Math.max(.12,H);if(by==null||by-y<.3)H=Math.max(H,.75);for(var k=0;k<(sp==='log'?1:2);k++){P=[];for(i=0;i<4;i++){u=i&1?a:-a;v=i&2?-b:b;P.push(x+u*ca-(k?v*sa:0),H+(k?0:v),z+u*sa+(k?v*ca:0))}poe3(sp,s,P,col,al,fl,mir,so,0)}return}
- else{if(!so)H=Math.max(H,h*.34);var rx=-Math.cos(FP.yaw),rz=Math.sin(FP.yaw);if(!so){var q0=Math.min(.2,ds*.2);x-=dx/ds*q0;z-=dz/ds*q0;if(sp==='cube'&&w<.7){a*=.58;b*=.58}if(w>.7&&sp!=='pillar'&&by!=null){a*=.8;b*=.8;if(sp==='cube'||sp==='cresc'||fl===-1)al*=.7}var nr=(ds-.8-Math.min(1.4,w*.35))/1.7;if(nr<1){al*=Math.max(0,nr);if(al<.02)return}}for(i=0;i<4;i++){u=i&1?a:-a;v=i&2?-b:b;var U=u*ca+v*sa,V=-u*sa+v*ca;P.push(x+rx*U,H+V,z+rz*U)}}
+ else{if(!so)H=Math.max(H,h*.34);var rx=-Math.cos(FP.yaw),rz=Math.sin(FP.yaw);if(!so){var q0=Math.min(.2,ds*.2);x-=dx/ds*q0;z-=dz/ds*q0;if(sp==='cube'&&w<.7){a*=.58;b*=.58}if(w>.7&&sp!=='pillar'&&by!=null){a*=.8;b*=.8;if(sp==='cube'||sp==='cresc'||fl===-1)al*=.7}var nr=FP.semf&&w<1.2?(ds-.3)*4:(ds-.8-Math.min(1.4,w*.35))/1.7;if(nr<1){al*=Math.max(0,nr);if(al<.02)return}}for(i=0;i<4;i++){u=i&1?a:-a;v=i&2?-b:b;var U=u*ca+v*sa,V=-u*sa+v*ca;P.push(x+rx*U,H+V,z+rz*U)}}
  poe3(sp,s,P,col,al,fl,mir,so,ch)}
 var nfq=0;
 // cartaz solto no mundo, sempre de frente pra camera; e quadro com 4 cantos livres
