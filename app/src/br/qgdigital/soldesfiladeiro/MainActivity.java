@@ -6,10 +6,9 @@ import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private WebView web;
+    WebView web;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,7 +24,7 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(false);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new Cliente(this));
         web.setBackgroundColor(0xFF2A1A14);
         setContentView(web);
         hideSystemUi();
@@ -63,7 +62,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // jogo de tela única: voltar não fecha sem querer no meio da partida
-        moveTaskToBack(true);
+        // primeiro fecha a janela que estiver aberta no jogo; sem nada aberto, minimiza
+        if (web == null) { moveTaskToBack(true); return; }
+        web.evaluateJavascript("!!(window.voltar&&voltar())", new Voltar(this));
     }
 }

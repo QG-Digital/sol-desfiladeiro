@@ -4,7 +4,7 @@ BT=tools/android-14; AJ=tools/android-34/android.jar
 rm -rf out; mkdir -p out/c out/d
 $BT/aapt2 compile --dir app/res -o out/res.zip
 $BT/aapt2 link -o out/u.apk -I $AJ --manifest app/AndroidManifest.xml -A app/assets out/res.zip
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath $AJ -d out/c app/src/br/qgdigital/soldesfiladeiro/MainActivity.java
+javac -g:none -encoding UTF-8 -source 8 -target 8 -bootclasspath $AJ -d out/c app/src/br/qgdigital/soldesfiladeiro/*.java
 $BT/d8 --lib $AJ --min-api 24 --output out/d out/c/br/qgdigital/soldesfiladeiro/*.class
 (cd out/d && zip -q ../u.apk classes.dex)
 $BT/zipalign -f -p 4 out/u.apk out/a.apk
