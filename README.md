@@ -34,7 +34,7 @@ Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela
 
 Quem tu tá vendo luta como em filme, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
 
-Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 19 heróis tem duas cenas só dele. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
+Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 19 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
 
 <div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com seis personagens" width="264"></div>
 
