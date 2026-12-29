@@ -1,0 +1,11 @@
+// abertura no fluxo de verdade: primeira vez, toque, historia inteira sozinha, pular, dificuldade, e quem ja jogou
+const {chromium}=require('/home/claude/t/node_modules/playwright');
+(async()=>{const cp=require('child_process'),E=cp.execSync('ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome').toString().trim().split('\n')[0];const b=await chromium.launch({executablePath:E,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});const er=[];
+const go=async(w,h,z)=>{const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>er.push(e.stack));await p.goto('file://'+__dirname+'/../app/assets/index.html');return p};
+const p=await go(390,844);await p.waitForTimeout(1500);console.log('ms medio',await p.evaluate(()=>{const o={};for(const [n,t] of [['abre',3],['abre',10],['h4',5],['h5',5],['h6',2.5],['h3',5]]){const a=performance.now();for(let i=0;i<30;i++)STORY.quadro(n,t+i*.03);o[n+t]=+((performance.now()-a)/30).toFixed(1)}return JSON.stringify(o)}));await p.close();
+const q=await go(390,844);await q.waitForTimeout(3500);await q.screenshot({path:'/tmp/f0.png'});await q.waitForTimeout(9000);await q.screenshot({path:'/tmp/f1.png'});await q.mouse.click(200,500);await q.waitForTimeout(4500);await q.screenshot({path:'/tmp/f2.png'});let tr=[];let la='';for(let i=0;i<90;i++){const t=await q.evaluate(()=>{const e=document.querySelector('#stc2');return e?e.textContent.slice(0,22):'fora'});if(t!==la){tr.push(i*.5+' '+t);la=t}if(i===70)await q.screenshot({path:'/tmp/f3.png'});await q.waitForTimeout(500)}console.log(tr.join(' | '));await q.click('#sts');await q.waitForTimeout(1500);await q.screenshot({path:'/tmp/f4.png'});await q.click('#dif [data-d="1"]');await q.waitForTimeout(1500);await q.screenshot({path:'/tmp/f5.png'});console.log(await q.evaluate(()=>[STORY.on(),__t.S.intro,__t.S.dif,__t.g.state].join()));await q.close();
+const r=await go(900,600);await r.waitForTimeout(11000);await r.screenshot({path:'/tmp/f6.png'});console.log(er.length?er.slice(0,3):'sem erro');await b.close();cp.execSync(`python3 -c "
+from PIL import Image
+o=Image.new('RGB',(260*6,563))
+for i in range(6):o.paste(Image.open(f'/tmp/f{i}.png').convert('RGB').resize((260,563)),(i*260,0))
+o.save('/tmp/f.png')"`)})()

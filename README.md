@@ -18,7 +18,7 @@ Grátis · Sem anúncio · Sem compra · Funciona sem internet
 
 O Eclipse ficou com inveja e engoliu a luz. O sol não aguentou e quebrou em **7 pedaços**, e cada um caiu num canto do mundo. Agora a Sol ergueu um castelo, chamou quem tinha coragem e foi buscar tudo de volta.
 
-<div align="center"><img src="imagens/abertura.gif" alt="Abertura do jogo, com a Sol dando tchau e a história em cenas" width="300"></div>
+<div align="center"><img src="imagens/abertura.gif" alt="Abertura em pixel art: a Sol foge da horda, acende o céu e dá tchau" width="300"></div>
 
 ## ⚔️ Como é o jogo
 
@@ -175,7 +175,7 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e músic
 | `skills.js` | Classe e elemento de cada personagem |
 | `rig.js` | Monta e anima os personagens |
 | `maps.js` | Cria os mapas |
-| `story.js` | Abertura e história em desenho |
+| `story.js` | Abertura e história em pixel art |
 | `music.js` | Músicas |
 
 </details>
