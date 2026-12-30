@@ -26,6 +26,16 @@ A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas 
 
 <div align="center"><img src="imagens/batalha.gif" alt="Batalha no jogo" width="300"></div>
 
+### Dois visuais, o mesmo jogo
+
+Dá pra jogar no visual **Normal**, com bonecos em bloco 3D, ou no **Papel 2.5D**. No papel, todo mundo vira recorte com borda branca, o sangue é papel picado e os bichos rasgam na hora do corte. Tu escolhe no começo e troca quando quiser em Opções.
+
+<div align="center"><img src="imagens/papel.gif" alt="Batalha das Sols contra a horda no modo papel" width="400"></div>
+
+<div align="center"><img src="imagens/rasgo.png" alt="A horda inteira e depois rasgada, com papel picado vermelho" width="620"></div>
+
+<div align="center"><img src="imagens/papel.png" alt="Modo papel visto de cima e pelos olhos da Sol Claude" width="620"></div>
+
 ### Visão do personagem
 
 Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela, a horda chegando e o paredão do lado. Arrasta pra olhar em volta. Se ela morrer, tu passa pra mais próxima. Funciona com todo personagem, do Guerreiro ao Dragão.
@@ -127,6 +137,8 @@ Cada personagem evolui até 3 vezes, e as habilidades mudam junto: primeiro fica
 ### As Sols
 
 A cada pedaço do sol que tu junta, uma Sol entra pro time como heroína. São 6.
+
+<div align="center"><img src="imagens/sols.png" alt="As seis Sols no visual normal e no papel: a original, a do Site QG, Muse, Claude, Vocaloid e Manus" width="680"></div>
 
 | Tropa e evoluções | Evoluiu | Herói |
 |:---:|:---:|:---:|

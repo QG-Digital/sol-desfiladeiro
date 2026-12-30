@@ -1,0 +1,5 @@
+// folha de personagens: node t54.js saida.png "chave,chave" [quadro] [papel]
+const {createCanvas}={};global.window=globalThis;const A='../app/assets/';for(const f of ['chars','rig','skills','evo'])require(A+f+'.js');require('../app/assets/papel.js');PAPEL.on=process.env.P?1:0;
+const ks=process.argv[3].split(','),fr=(process.argv[4]||'0,4,8,9').split(',').map(Number),S=+(process.env.S||170),G=window.RIG||globalThis.RIG;const W=S*fr.length,H=S*ks.length,buf=Buffer.alloc(W*H*4,0);const o=new Uint8ClampedArray(S*S*4);
+ks.forEach((k,j)=>{const [n,ev,yw]=k.split(':'),sp=SKILLS.SPEC[n],m=ev?EVO.build(sp,n,n,+ev,'luz'):RIG.build(sp,n);fr.forEach((f,i)=>{RIG.render(m,f,S,o,{yaw:+yw||0});for(let y=0;y<S;y++)for(let x=0;x<S;x++){const p=(y*S+x)*4,q=((j*S+y)*W+i*S+x)*4;for(let c=0;c<4;c++)buf[q+c]=o[p+c]}})});
+require('fs').writeFileSync('/tmp/rs.raw',buf);require('child_process').execSync(`python3 -c "from PIL import Image;i=Image.frombytes('RGBA',(${W},${H}),open('/tmp/rs.raw','rb').read());b=Image.new('RGBA',i.size,'#9cc6e0');b.alpha_composite(i);b.convert('RGB').save('${process.argv[2]}')"`);
