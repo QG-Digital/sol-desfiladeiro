@@ -55,9 +55,15 @@ Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela
 
 <div align="center"><img src="imagens/visao.gif" alt="Batalha vista pelos olhos do Guerreiro" width="270"></div>
 
-Quem tu tá vendo luta como em filme, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
+Prefere ver o corpo inteiro? O botão **De cima** põe a câmera atrás e no alto, seguindo só ele. Arrasta pra girar. Toca em **Pelos olhos** pra voltar.
 
-Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 20 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
+Quem tu acompanha luta em **sequência de três golpes**: dois rápidos e um que fecha com tudo e joga a fila longe. Isso roda na luta normal, sem parar a batalha.
+
+<div align="center"><img src="imagens/combo.gif" alt="Valquíria vista de cima fazendo a sequência de três golpes" width="270"></div>
+
+De vez em quando sai uma finalização de cinema, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
+
+Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 20 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? Toca em **Com cena** e ele vira **Sem cena**.
 
 <div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com a Sol, o Dragão, a Sol Vocaloid e o Lobo" width="264"></div>
 
@@ -65,9 +71,15 @@ Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o
 
 Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro quebra o gelo. Com a câmera seguindo a batalha, ela vai direto nele.
 
+### As torres
+
+São 39, e nenhuma ataca igual à outra. As 20 mais fortes abrem depois da Estátua do Dragão: a Colmeia solta abelhas, o Arpão puxa o mais forte, a Planta Carnívora engole bicho inteiro, o Portal do Vazio abre um buraco negro. Todas mudam de cara no nível 5 e no 8.
+
+<div align="center"><img src="imagens/torres-novas.png" alt="As 20 torres novas, da Torre da Serra ao Templo da Sol" width="560"></div>
+
 ### Máquinas de cerco
 
-Da fase 6 em diante, a horda traz catapulta, trabuco, balista e morteiro. Eles atiram de muito longe e miram primeiro em mago, arqueiro e artilharia. Quanto mais gente tu põe atrás, mais máquinas aparecem.
+Da fase 4 em diante, a horda traz catapulta, trabuco, balista e morteiro. Eles atiram de muito longe e miram primeiro em mago, arqueiro e artilharia. Quanto mais gente tu põe atrás, mais máquinas aparecem.
 
 São 8, uma pra cada tipo de lugar: de ossos, de gelo, do brejo, de lava... O ponto fraco é que são de vidro: um guerreiro que encosta derruba em um ou dois tapas. Elas se desmontam inteiras, e às vezes quem controlava sai correndo.
 
@@ -122,7 +134,7 @@ Trocou o guerreiro pela valquíria? Ela começa no nível 1, e o guerreiro guard
 | Jornada | Cartas | Torres | Poder |
 |:---:|:---:|:---:|:---:|
 | <img src="imagens/jornada.png" alt="Tela da Jornada" width="190"> | <img src="imagens/cartas.png" alt="Tela de escolher carta" width="190"> | <img src="imagens/torres.png" alt="Tela das torres" width="190"> | <img src="imagens/poder.png" alt="Tela de poder" width="190"> |
-| São 7 regiões, com um Guardião na fase 20 de cada uma | A cada 5 fases, tu escolhe 1 de 3 | São 19 torres, e os bichos podem derrubar | Quando o castelo cai, tu ganha almas e volta mais forte |
+| São 7 regiões, com um Guardião na fase 20 de cada uma | A cada 5 fases, tu escolhe 1 de 3 | São 39 torres, e os bichos podem derrubar | Quando o castelo cai, tu ganha almas e volta mais forte |
 
 | Noite Fechada | O Eclipse |
 |:---:|:---:|
