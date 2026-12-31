@@ -16,9 +16,11 @@ Grátis · Sem anúncio · Sem compra · Funciona sem internet
 
 ## 📖 A história
 
-O Eclipse ficou com inveja e engoliu a luz. O sol não aguentou e quebrou em **7 pedaços**, e cada um caiu num canto do mundo. Agora a Sol ergueu um castelo, chamou quem tinha coragem e foi buscar tudo de volta.
+Todo dia a Sol acordava antes de todo mundo e puxava o sol pra cima. Na corda mesmo. Até que o Eclipse acordou com fome, comeu a luz em três mordidas, e o sol estourou em **7 cristais**.
 
-<div align="center"><img src="imagens/abertura.gif" alt="Abertura em pixel art: a Sol foge da horda, acende o céu e dá tchau" width="300"></div>
+Com a última luz que tinha, a Sol ergueu um castelo pra ti. E o primeiro cristal levou ela embora. Agora é contigo: segura o castelo, junta os 7 e traz a Sol de volta.
+
+<div align="center"><img src="imagens/abertura.gif" alt="A história em 3D: a Sol puxa o sol na corda, o Eclipse morde, os cristais se espalham" width="270"></div>
 
 ## ⚔️ Como é o jogo
 
@@ -34,6 +36,19 @@ Dá pra jogar no visual **Normal**, com bonecos feitos de bloquinhos 3D bem miú
 
 <div align="center"><img src="imagens/papel.png" alt="Dezoito personagens no visual de papel" width="680"></div>
 
+### Tiro que erra, ferida que vale
+
+Nada aqui é teleguiado. Flecha, lança e magia saem pra onde o alvo tava, em arco, um pouco mais pra cima ou mais pra baixo a cada disparo. Se ele andar, pode escapar. A flecha que erra segue em frente, pega outro no caminho ou finca no chão.
+
+E o lugar onde bate importa:
+
+- **Cabeça:** o dobro de dano
+- **Perna ou pé:** ele fica lento. Se a perna cair, ele manca. Sem as duas, se arrasta com os braços
+- **Braço:** se cair o da arma, ele bate com a outra mão, bem mais fraco
+- **Cura:** faz a parte crescer de novo
+
+<div align="center"><img src="imagens/flechas.gif" alt="Arqueiros atirando em arco e flechas fincadas no chão" width="340"></div>
+
 ### Visão do personagem
 
 Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela, a horda chegando e o paredão do lado. Arrasta pra olhar em volta. Se ela morrer, tu passa pra mais próxima. Funciona com todo personagem, do Guerreiro ao Dragão.
@@ -42,7 +57,7 @@ Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela
 
 Quem tu tá vendo luta como em filme, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
 
-Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 19 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
+Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 20 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
 
 <div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com a Sol, o Dragão, a Sol Vocaloid e o Lobo" width="264"></div>
 
@@ -112,7 +127,7 @@ Trocou o guerreiro pela valquíria? Ela começa no nível 1, e o guerreiro guard
 | Noite Fechada | O Eclipse |
 |:---:|:---:|
 | <img src="imagens/noite.png" alt="Fase surpresa de noite" width="260"> | <img src="imagens/eclipse.png" alt="Luta contra o Eclipse" width="260"> |
-| Uma das 9 fases surpresa | Venceu ele, abre um mundo novo e mais difícil |
+| Uma das 9 fases surpresa | Ele derruba até o céu. E não acaba quando cai |
 
 ## 🧙 Os personagens
 
@@ -128,7 +143,7 @@ O objeto aparece na mão de quem vai soltar, o corpo prepara o golpe e só depoi
 
 - **Tropas comuns:** uma habilidade própria
 - **Super tropas, heróis e chefes:** 3 habilidades e uma ultimate que junta de 2 a 4 golpes seguidos. Várias têm uma que dispara sozinha: quando apanha, quando derruba alguém ou a cada tantos ataques
-- **19 heróis:** além disso, um bônus pro exército inteiro
+- **20 heróis:** além disso, um bônus pro exército inteiro
 
 ### Evoluções
 
@@ -139,6 +154,16 @@ Cada personagem evolui até 3 vezes, e as habilidades mudam junto: primeiro fica
 A cada pedaço do sol que tu junta, uma Sol entra pro time como heroína. São 6.
 
 <div align="center"><img src="imagens/sols.png" alt="As seis Sols no visual normal e no papel: a original, a do Site QG, Muse, Claude, Vocaloid e Manus" width="680"></div>
+
+### A Super Sol e a fase extra
+
+> Daqui pra baixo tem spoiler do final.
+
+No sétimo cristal, as seis Sols dão as mãos e viram uma só: a **Super Sol**. Ela entra pro time com uma vaga de herói a mais, de graça, então tu usa ela junto com quem quiser. Tem golpes e habilidades próprias, evolui 3 vezes, e a ultimate chama as seis Sols de volta pra lutar do lado dela.
+
+Ela vai fazer falta. Quando o Eclipse cai, a casca racha e sai a **forma verdadeira**: maior, com garra e muito mais forte. É a fase extra. A Super Sol desce do céu pra lutar contigo, mesmo que tu não tenha escolhido ela. Venceu? Abre um mundo novo, com tuas tropas mais fortes pra sempre.
+
+<div align="center"><img src="imagens/supersol.gif" alt="As seis Sols se juntam, nasce a Super Sol e o Eclipse mostra a forma verdadeira" width="270"> <img src="imagens/supersol.png" alt="A Super Sol e as três evoluções dela" width="400"></div>
 
 | Tropa e evoluções | Evoluiu | Herói |
 |:---:|:---:|:---:|
@@ -209,7 +234,8 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e músic
 | `skills.js` | Classe e elemento de cada personagem |
 | `rig.js` | Monta e anima os personagens |
 | `maps.js` | Cria os mapas |
-| `story.js` | Abertura e história em pixel art |
+| `cine.js`, `astros.js` | A história em 3D: cenas, câmera, o sol, os cristais e o Eclipse |
+| `story.js` | Tela de título e textos da história |
 | `music.js` | Músicas |
 
 </details>

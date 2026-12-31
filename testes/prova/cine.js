@@ -1,0 +1,13 @@
+// cena da historia instante por instante: node prova/cine.js saida.png cena:t0:t1:n ... [L=largura] (cada cena uma linha)
+const {chromium}=require('/home/claude/t/node_modules/playwright');const out=process.argv[2],A=process.argv.slice(3).filter(a=>/:/.test(a)),W=+(process.env.W||270),Hh=+(process.env.H||600),D=+(process.env.D||1),HO=process.env.HORA?+process.env.HORA:null,CB=process.env.CHEIA;
+(async()=>{const cp=require('child_process'),fs=require('fs'),E=cp.execSync('ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome').toString().trim().split('\n')[0];const b=await chromium.launch({executablePath:E,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});const er=[];
+const p=await b.newPage({viewport:{width:W,height:Hh},deviceScaleFactor:D});p.on('pageerror',e=>er.push(e.stack.slice(0,500)));p.on('console',m=>/error|invalid/i.test(m.text())&&er.push(m.text().slice(0,300)));await p.addInitScript(()=>{window.__nosplash=1;const o=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,a){if(t==='webgl')a=Object.assign({},a,{preserveDrawingBuffer:true});return o.call(this,t,a)}});
+await p.goto('file://'+__dirname+'/../app/assets/index.html');await p.waitForTimeout(1200);await p.evaluate(HO=>{window.__hold=true;document.getElementById("mod").classList.remove("on"); CINE.pronto();if(HO!=null)CINE.hora(HO)},HO);
+if(CB)await p.evaluate(()=>{document.getElementById('app').style.setProperty('--ct','0px');document.getElementById('app').style.setProperty('--cb','0px')});const R=[];for(const a of A){const [id,t0,t1,n]=a.split(':');const L=[];for(let i=0;i<+n;i++){const t=+t0+(t1-t0)*i/Math.max(1,n-1);const r=await p.evaluate(([id,t])=>{const s=performance.now();for(let k=6;k>=0;k--)CINE.quadro(id,Math.max(0,t-k*.05),.05);C3.passo(400);CINE.quadro(id,t,.02);return[document.getElementById('cv').toDataURL('image/jpeg',.9),(performance.now()-s)|0]},[id,t]);const f='/tmp/ci'+process.pid+'_'+R.length+'_'+i+'.jpg';fs.writeFileSync(f,Buffer.from(r[0].split(',')[1],'base64'));L.push(f)}R.push(L)}
+console.log('erros',er.slice(0,4),'GL',await p.evaluate(()=>document.getElementById('cv').getContext('webgl').getError()));await b.close();
+cp.execFileSync('python3',['-c',`import sys,json
+from PIL import Image
+R=json.loads(sys.argv[2]);I=[[Image.open(f).convert('RGB') for f in L] for L in R];w,h=I[0][0].size;o=Image.new('RGB',((w+4)*max(map(len,I)),(h+4)*len(I)))
+for y,L in enumerate(I):
+  for x,i in enumerate(L):o.paste(i,(x*(w+4),y*(h+4)))
+o.save(sys.argv[1])`,out,JSON.stringify(R)]);R.flat().forEach(f=>fs.unlinkSync(f))})()
