@@ -1,12 +1,13 @@
 {
- "codigo": 25,
- "nome": "14.5",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/b2996d60dae5e2cd3a3eb9aac05a5850f26ebf49/SolDesfiladeiro.apk",
- "tamanho": 1334234,
- "sha256": "835de6c38b6d3390c939718d6a17a2b7a83daaca35d594876e7c31f47fc66ff1",
+ "codigo": 26,
+ "nome": "14.6",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/bd5bbd7f2938033af3f457bdd4b4b380971b4580/SolDesfiladeiro.apk",
+ "tamanho": 1367248,
+ "sha256": "0fa716e32f5b8ea3dc58f2bda36aef46d7173f351e93122a82f07a80f5a3355c",
  "novidades": [
-  "20 heróis novos, com Saci, Iara, Curupira, Boitatá e companhia",
-  "Cada um com 3 habilidades, ultimate, duas finalizações e 3 evoluções",
-  "Pega eles em Heróis, no botão Invocar"
+  "30 heróis novos, cada um com um jeito de lutar só dele",
+  "Aba Heróis com busca, filtro e o botão Quero esse",
+  "Velocidade do jogo: normal, lenta ou bem lenta (na engrenagem)",
+  "A fúria das tropas agora funciona de verdade"
  ]
 }
