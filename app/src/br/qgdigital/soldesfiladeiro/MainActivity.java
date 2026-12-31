@@ -9,6 +9,7 @@ import android.webkit.WebView;
 
 public class MainActivity extends Activity {
     WebView web;
+    Atual atual;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +26,8 @@ public class MainActivity extends Activity {
         s.setDisplayZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new Cliente(this));
+        atual = new Atual(this);
+        web.addJavascriptInterface(atual, "SolApp");
         web.setBackgroundColor(0xFF2A1A14);
         setContentView(web);
         hideSystemUi();
@@ -57,6 +60,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (web != null) web.onResume();
+        if (atual != null) atual.voltou();
         hideSystemUi();
     }
 

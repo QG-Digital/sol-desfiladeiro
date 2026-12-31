@@ -204,6 +204,8 @@ Ela vai fazer falta. Quando o Eclipse cai, a casca racha e sai a **forma verdade
 
 Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima, que o progresso continua.
 
+**Atualização:** da versão 14.4 em diante, o jogo avisa sozinho quando sai versão nova. Aparece o botão **Atualizar** embaixo das cartas: toca nele, espera baixar e confirma. Sem internet o jogo funciona igual, só não aparece o aviso.
+
 > O jogo tem sangue. Dá pra diminuir ou desligar o sangue e as finalizações em **Opções**, na engrenagem.
 
 ## 🗺️ Tem mais
@@ -227,6 +229,7 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e música são feitos por código. Cada boneco é descrito em peças e vira milhares de bloquinhos na hora de jogar, em três níveis de detalhe. Um ajudante em segundo plano monta os próximos sem travar a batalha. A imagem passa por um mapa de luz, brilho em Dual Kawase, onda de choque e ajuste de cor.
 
 - **Testar no computador:** abre `app/assets/index.html` no navegador.
+- **Lançar versão nova:** aumenta o `versionCode` e o `versionName` no `AndroidManifest.xml`, monta o APK e roda `bash publicar.sh "o que mudou"`. O jogo de todo mundo lê o `versao.json` e mostra o botão.
 - **Montar o APK:** roda `build.sh`. Se mexer num modelo, ele mesmo refaz o `obra.js` com o `junta.py`. Ele procura o build-tools em `tools/android-14` e o `android.jar` em `tools/android-34`.
 
 | Arquivo em `app/assets` | O que faz |
