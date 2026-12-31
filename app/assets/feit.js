@@ -1,13 +1,13 @@
 // Motor das habilidades 11: cada jeito poe objetos de verdade no campo (g.O) e eles batem quando encostam.
 (function(R){'use strict';
 var M=R.SIM,G=M.Game.prototype,KIT=R.SKILLS.KIT,EX=R.SKILLS.EX,PT=R.SKILLS.PT,UN1=R.SKILLS.UN1,PH=2699,TAU=6.2832,rnd=(a,b)=>a+Math.random()*(b-a);
-var SUP={cura:1,escudo:1,anima:1,pressa:1,milagre:1,renasce:1,forja:1,chama:1,clona:1,exercito:1,reune:1,gigante:1,casca:1,mascote:1,orbita:1,torre:1};
+var SUP={lanterna:1,oculta:1,acode:1,imortal:1,soldado:1,gruda:1,escudao:1,trilho:1,duble:1,imita:1,sombra:1,cura:1,escudo:1,anima:1,pressa:1,milagre:1,renasce:1,forja:1,chama:1,clona:1,exercito:1,reune:1,gigante:1,casca:1,mascote:1,orbita:1,torre:1};
 // daqui sai do ponto onde o passo anterior terminou; o resto sai do dono
 var PTO={anel:1,espiral:1,racha:1,campo:1,chuva:1,queda:1,suga:1,estoura:1,cerca:1,minas:1,torre:1,chama:1,exercito:1,muro:1};
 var ld=Game0();function Game0(){return G.load}
 G.load=function(l){var g=this;g.O=[];if(!g.vul){var n=g.x.length;['vul','med','alt','pt9','pac'].forEach(k=>g[k]=new Float32Array(n));g.vi=[];g.rs=[]}g.vul.fill(0);g.med.fill(0);g.alt.fill(0);g.vi.length=0;return ld.call(g,l)};
 var ad=G.add;G.add=function(t,k,x,y,o){var g=this,i=ad.call(g,t,k,x,y,o);if(i>=0){g.vul[i]=g.med[i]=g.alt[i]=g.pac[i]=0;g.pt9[i]=g.time+1.5;g.vi[i]=null;var Q=KIT[k];if(Q&&Q.nv)for(var q=0;q<Q.k.length;q++)if(Q.k[q].ps)g.sc[i*4+q]=1e9}return i};
-var viva=(g,C)=>g.t[C.i]===C.t&&g.bn[C.i]===C.bn;
+var viva=(g,C)=>C.i>=0&&g.t[C.i]===C.t&&g.bn[C.i]===C.bn;
 var dono=(g,C)=>viva(g,C)?C.i:PH;
 // aplica os efeitos de cada letra
 function efe(g,C,j,x,y,m){var f=C.fl,s,i,r=g.r[j],big=r>1.5,dx=g.x[j]-x,dy=g.y[j]-y,l=Math.hypot(dx,dy)||1;for(i=0;i<f.length;i++)switch(f[i]){
@@ -125,14 +125,14 @@ var U={
  rel:(g,o,d)=>{return true},
  moe:(g,o,d)=>{var C=o.C,f=o.t/o.l,v=viva(g,C);var hx=v?g.x[C.i]:C.x,hy=v?g.y[C.i]:C.y;o.x=o.x0+(hx-o.x0)*f*f;o.y=o.y0+(hy-o.y0)*f*f;o.z=1+Math.sin(f*3.14)*2.2;o.a+=12*d;return f<1}
 };
-G.feit=function(dt){var g=this,L=g.O,n=0,i;for(i=0;i<L.length;i++){var o=L[i];if(o.w>0){o.w-=dt;L[n++]=o;continue}o.ox=o.x;o.oy=o.y;o.oz=o.z;o.oa=o.a;o.op=o.b;o.on=1;o.t+=dt;if(o.t<o.l&&U[o.u](g,o,dt)!==false&&g.O===L)L[n++]=o;else if(o.u==='erg')g.alt[o.j]=0;if(g.O!==L)return}L.length=n;if(g.tick%3===0)for(i=0;i<g.top;i++){if(g.vul[i]>0)g.vul[i]-=dt*3;var v=g.vi[i];if(v&&(v.t<=g.time||!g.t[i]))g.vi[i]=null}};
+G.feit=function(dt){var g=this,L=g.O,n=0,i;for(i=0;i<L.length;i++){var o=L[i];if(o.w>0){o.w-=dt;L[n++]=o;continue}o.ox=o.x;o.oy=o.y;o.oz=o.z;o.oa=o.a;o.op=o.b;o.on=1;o.t+=dt;if(o.t<o.l&&(o.up||U[o.u])(g,o,dt)!==false&&g.O===L)L[n++]=o;else if(o.u==='erg')g.alt[o.j]=0;if(g.O!==L)return}L.length=n;if(g.tick%3===0)for(i=0;i<g.top;i++){if(g.vul[i]>0)g.vul[i]-=dt*3;var v=g.vi[i];if(v&&(v.t<=g.time||!g.t[i]))g.vi[i]=null}};
 // ---------- soltar ----------
 function acha(g,C){if(!(g.t[C.tg]===C.F))C.tg=g.near(C.F,C.x,C.y,10);var j=C.tg;if(j>=0){C.tx=g.x[j];C.ty=g.y[j]}var dx=C.tx-C.x,dy=C.ty-C.y,L=Math.hypot(dx,dy);if(L<.05){dx=Math.sin(C.fa||0);dy=Math.cos(C.fa||0);L=1}C.L=L;C.ux=dx/L;C.uy=dy/L}
 function anda1(g,C,s,q){var S=C.S[q];if(!S)return;var c=Object.assign({},C);c.p=S.p;c.o=S.o;c.f=S.f;c.fl=S.f.toLowerCase();if(C.ez>=2&&!c.fl.includes(EX[C.e])&&!SUP[S.p])c.fl+=EX[C.e];if(C.ez>=2)c.x2f=1;c.n=S.n+(C.ez>=1&&!UN1[S.p]&&q===0?(S.n>5?3:S.n>2?2:1):0);c.sz=C.sz0*(C.ez>=1&&UN1[S.p]&&q===0?1.3:1);c.sd=Math.random()*6.28;
  var v=viva(g,C);if(q===0||!PTO[S.p]){if(v){c.x=g.x[C.i];c.y=g.y[C.i]}if(q)c.tg=-1}else{var px=s.x,py=s.y;if(/^(queda|chuva|suga|cerca|campo)$/.test(S.p)&&g.near(C.F,px,py,1.5)<0){var pj=g.near(C.F,px,py,9);if(pj>=0){px=g.x[pj];py=g.y[pj]}}c.x=px;c.y=py;c.tx=px;c.ty=py;c.L=1;c.pto=1}
  if(!c.pto||S.p==='racha'){var tx=c.tx,ty=c.ty;acha(g,c);if(c.pto){c.tx=tx;c.ty=ty}}else{c.ux=C.ux;c.uy=C.uy}
  if(c.tg<0&&!c.pto&&!SUP[S.p]&&q){c.tx=s.x;c.ty=s.y;var L=Math.hypot(c.tx-c.x,c.ty-c.y);if(L>.3){c.ux=(c.tx-c.x)/L;c.uy=(c.ty-c.y)/L}else{c.ux=C.ux;c.uy=C.uy}c.L=Math.max(1,L)}
- if(c.tg<0&&/^(segue|quica|elo|troca|engole)$/.test(S.p))return;
+ if(c.tg<0&&/^(segue|quica|elo|troca|engole|chute|prata|acumula)$/.test(S.p))return;
  var r=P[S.p](g,c)||{t:.4};if(r.sub){c.S=[r.sub];g.Z.push({t:r.t,fn:()=>anda1(g,Object.assign({},C,{S:[r.sub]}),{x:c.tx,y:c.ty},0)})}
  var e={x:r.x==null?c.tx:r.x,y:r.y==null?c.ty:r.y};if(C.S[q+1])g.Z.push({t:r.t,fn:()=>anda1(g,C,e,q+1)})}
 function monta(g,i,q,tg,x,y){var k=g.k[i],K=KIT[k],s=K.k[q],t=g.t[i],hero=g.sl[i]>=10,sup=K.k.length>1,g3=q===3&&!s.ps,R0=g.r[i],pas=s.ps?.55:1;return{S:s.st,s:s,i:i,bn:g.bn[i],k:k,t:t,F:3-t,e:s.e,d:g.power(i)*(t===1?(R0>1.5?.8:.85):1)*(hero?1:1),mu:(sup?1:1.05)*pas*(g3?[1.6,1.6,1.25,1,.9][s.st.length]:1),sup:sup,g3:g3,ez:g.ez[i],sz0:(g3?1.35:sup?1.12:1)*(R0>1.2?1.2:1),sc:(g3?1.15:sup?.95:.78)*(R0>1.2?1.25:1),x:x,y:y,tx:x,ty:y+(t===1?1:-1),tg:tg,fa:g.fa[i]}}
@@ -153,5 +153,5 @@ G.conta=function(i,tg){var g=this,Q=KIT[g.k[i]],p=Q&&Q.pas;if(p&&typeof p.on==='
 G.heroCast=function(h,q){var g=this,i=g.hid[h];if(i==null||g.t[i]!==2||g.sl[i]!==10+h||g.state!=='go')return 0;if(g.sc[i*4+q]>g.time)return 0;var ok=g.magia(i,q,g.near(1,g.x[i],g.y[i],12));if(ok)M.qadd(g.S,'skill',1);return ok?1:-1};
 G.auto=function(i,tg){var g=this,t=g.t[i],hero=g.sl[i]>=10,K=KIT[g.k[i]].k;if(g.vi[i]||g.sm[i])return;if(K.length===1){if(K[0].cd&&g.sc[i*4]<=g.time&&g.tok[t]>=1){if(g.magia(i,0,tg))g.tok[t]-=1;else g.sc[i*4]=g.time+.8+Math.random()*.6}return}
  var free=hero||t===1&&g.r[i]>1.5;for(var q=3;q>=0;q--){if(!K[q].cd||g.sc[i*4+q]>g.time)continue;var cost=q===3?2.4:1;if(!free&&g.tk2[t]<cost)return;if(g.magia(i,q,tg)){if(!free)g.tk2[t]-=cost;return}else g.sc[i*4+q]=g.time+1.2}};
-R.FEIT={P:P,U:U,PTO:PTO};
+R.FEIT={P:P,U:U,PTO:PTO,ob:ob,hit:hit,area:area,est:est,ev:ev,alvos:alvos,anda:anda,livre:livre,reta:reta,viva:viva,cria:cria,anda1:anda1};
 })(typeof window!=='undefined'?window:globalThis);
