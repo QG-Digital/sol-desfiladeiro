@@ -1,10 +1,12 @@
 {
- "codigo": 24,
- "nome": "14.4",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/a52e68a42fe48a04cea928144b575a32b3f79f2b/SolDesfiladeiro.apk",
- "tamanho": 1309534,
- "sha256": "2a70fee3cf3f93842f13b2f4858e5680ad14cf15254d5033272e2638e1e411cf",
+ "codigo": 25,
+ "nome": "14.5",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/b2996d60dae5e2cd3a3eb9aac05a5850f26ebf49/SolDesfiladeiro.apk",
+ "tamanho": 1334234,
+ "sha256": "835de6c38b6d3390c939718d6a17a2b7a83daaca35d594876e7c31f47fc66ff1",
  "novidades": [
-  "O jogo agora avisa quando tem versão nova e atualiza por dentro"
+  "20 heróis novos, com Saci, Iara, Curupira, Boitatá e companhia",
+  "Cada um com 3 habilidades, ultimate, duas finalizações e 3 evoluções",
+  "Pega eles em Heróis, no botão Invocar"
  ]
 }
