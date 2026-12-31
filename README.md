@@ -28,6 +28,12 @@ A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas 
 
 <div align="center"><img src="imagens/batalha.gif" alt="Batalha no jogo" width="300"></div>
 
+Na primeira vez, a Sol te ensina a jogar: ela aponta o botão e tu toca. Quer rever depois? **Opções > Ver o tutorial**.
+
+<div align="center"><img src="imagens/tutorial.png" alt="A Sol ensinando a melhorar a tropa, colocar torre e usar magia" width="640"></div>
+
+<div align="center"><img src="imagens/dentro-do-jogo.png" alt="Cenas do jogo no modo papel, no modo normal e pelos olhos do Guerreiro" width="420"></div>
+
 ### Dois visuais, o mesmo jogo
 
 Dá pra jogar no visual **Normal**, com bonecos feitos de bloquinhos 3D bem miúdos, ou no **Papel 2.5D**. No papel, todo mundo vira recorte pintado com borda branca, o sangue é papel picado e os bichos rasgam na hora do corte. Tu escolhe no começo e troca quando quiser em Opções.
