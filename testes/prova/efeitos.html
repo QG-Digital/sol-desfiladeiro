@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#222"><canvas id="c"></canvas>
+<script src="../app/assets/chars.js"></script><script src="../app/assets/skills.js"></script><script>window.PAPEL={on:0};window.GFX={fp:{},post:{amb:[1,1,1]}}</script><script src="../app/assets/efeitos.js"></script>
+<script>
+// folha: cada linha um tipo (ou dois lado a lado), 8 instantes. L = [[tipo,elemento,{w,h,p}],...]
+function folha(L,o){o=o||{};var S=o.S||96,K=8,cols=o.cols||2,rows=Math.ceil(L.length/cols),W=cols*K*S,H=rows*S,c=document.getElementById('c');c.width=W;c.height=H;var gl=c.getContext('webgl',{alpha:false,preserveDrawingBuffer:true});EFX.init(gl);if(!EFX.ok)return{err:EFX.err};gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.viewport(0,0,W,H);gl.clearColor(.36,.5,.22,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);for(var a=0;a<cols;a++){gl.scissor(a*K*S+K*S/2,0,K*S/2,H);gl.clearColor(.17,.15,.2,1);gl.clear(gl.COLOR_BUFFER_BIT)}gl.disable(gl.SCISSOR_TEST);
+ var u=o.u||44,V=[2*u/W,-2*u/H,-1,1];
+ for(var k=0;k<K;k++){EFX.comeca({s:u,x:0,y:0},null,10.3+k*.07,.5,2);L.forEach((l,i)=>{var E=SKILLS.EL[l[1]],q=l[2]||{},cx=((i%cols)*K+k+.5)*S/u,cy=((i/cols|0)+.5)*S/u,w=q.w||1.8,h=q.h||w,f=(k+.6)/K;if(q.f!=null)f=q.f;EFX.pe(l[0],cx,cy-.35,0,w,h,q.r||0,q.c==null?E.c:q.c,q.d==null?E.d:q.d,1,f,i*.37+.1,q.p==null?0:q.p)});EFX.ordena(0,0);EFX.lote(0,EFX.n,V,null,0);if(k%1===0){gl.blendFunc(gl.ONE,gl.ONE);EFX.lote(0,EFX.n,V,null,.12);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}}
+ return{n:L.length,gl:gl.getError()}}
+</script>

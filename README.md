@@ -28,37 +28,41 @@ A horda desce pelo desfiladeiro e tuas tropas saem do castelo pra segurar. Elas 
 
 ### Dois visuais, o mesmo jogo
 
-Dá pra jogar no visual **Normal**, com bonecos em bloco 3D, ou no **Papel 2.5D**. No papel, todo mundo vira recorte com borda branca, o sangue é papel picado e os bichos rasgam na hora do corte. Tu escolhe no começo e troca quando quiser em Opções.
+Dá pra jogar no visual **Normal**, com bonecos feitos de bloquinhos 3D bem miúdos, ou no **Papel 2.5D**. No papel, todo mundo vira recorte pintado com borda branca, o sangue é papel picado e os bichos rasgam na hora do corte. Tu escolhe no começo e troca quando quiser em Opções.
 
 <div align="center"><img src="imagens/papel.gif" alt="Batalha das Sols contra a horda no modo papel" width="400"></div>
 
-<div align="center"><img src="imagens/rasgo.png" alt="A horda inteira e depois rasgada, com papel picado vermelho" width="620"></div>
-
-<div align="center"><img src="imagens/papel.png" alt="Modo papel visto de cima e pelos olhos da Sol Claude" width="620"></div>
+<div align="center"><img src="imagens/papel.png" alt="Dezoito personagens no visual de papel" width="680"></div>
 
 ### Visão do personagem
 
 Toca no botão do **olho** e tu entra na cabeça de uma tropa: vê as mãos dela, a horda chegando e o paredão do lado. Arrasta pra olhar em volta. Se ela morrer, tu passa pra mais próxima. Funciona com todo personagem, do Guerreiro ao Dragão.
 
-<div align="center"><img src="imagens/visao.gif" alt="Batalha vista pelos olhos de cinco personagens" width="270"></div>
+<div align="center"><img src="imagens/visao.gif" alt="Batalha vista pelos olhos do Guerreiro" width="270"></div>
 
 Quem tu tá vendo luta como em filme, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
 
 Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 19 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? O botão **Filme** troca pra **Olhos**.
 
-<div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com seis personagens" width="264"></div>
+<div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com a Sol, o Dragão, a Sol Vocaloid e o Lobo" width="264"></div>
 
 ### Os chefes
 
 Cada chefe entra em cena do seu jeito: um cai do céu, outro sai do chão, outro quebra o gelo. Com a câmera seguindo a batalha, ela vai direto nele.
 
-<div align="center"><img src="imagens/chefes.gif" alt="Entradas de quatro chefes" width="340"></div>
+### Máquinas de cerco
+
+Da fase 6 em diante, a horda traz catapulta, trabuco, balista e morteiro. Eles atiram de muito longe e miram primeiro em mago, arqueiro e artilharia. Quanto mais gente tu põe atrás, mais máquinas aparecem.
+
+São 8, uma pra cada tipo de lugar: de ossos, de gelo, do brejo, de lava... O ponto fraco é que são de vidro: um guerreiro que encosta derruba em um ou dois tapas. Elas se desmontam inteiras, e às vezes quem controlava sai correndo.
+
+<div align="center"><img src="imagens/cerco.gif" alt="Seis máquinas de cerco atirando de longe nos magos" width="340"> <img src="imagens/inimigos.png" alt="Lista das máquinas de cerco que tu já derrubou" width="190"></div>
 
 ### As finalizações
 
 Qualquer personagem tem uma chance pequena de terminar a luta com um golpe especial. Cada personagem monta a dele com o corpo e a arma que tem: empalar e erguer, partir ao meio, engolir, congelar e quebrar, queimar até o osso. A câmera chega perto pra mostrar.
 
-<div align="center"><img src="imagens/finalizacoes.gif" alt="Seis finalizações diferentes e o castelo desmoronando" width="400"></div>
+<div align="center"><img src="imagens/finalizacoes.gif" alt="Quatro finalizações: Sol Manus, Guerreiro, Bananeira e Sol do Site QG" width="270"></div>
 
 Cada bicho cai do jeito dele:
 
@@ -78,13 +82,9 @@ O sol tem lado e hora do dia, e a sombra acompanha. De noite e no calabouço, qu
 
 ### Lugares vivos
 
-Cada ambiente tem bichos, plantas e construções próprios: camelo e ossada no deserto, veado e moinho na floresta, pinguim e iglu no gelo, jacaré e caldeirão no pântano. Os bichos fogem quando a briga chega perto.
+São 16 ambientes, cada um com bichos, plantas e construções próprios: camelo e ossada no deserto, veado e moinho na floresta, pinguim e iglu no gelo, jacaré e caldeirão no pântano. Os bichos fogem quando a briga chega perto.
 
-<div align="center"><img src="imagens/ambientes.png" alt="Os 8 primeiros ambientes do jogo" width="620"></div>
-
-E agora são 16: chegaram Cerejeiras, Outono, Praia, Bosque Mágico, Cristais, Cemitério, Savana e Templo do Céu.
-
-<div align="center"><img src="imagens/ambientes-novos.png" alt="Os 8 ambientes novos" width="620"></div>
+<div align="center"><img src="imagens/ambientes.png" alt="Os 16 ambientes do jogo" width="720"></div>
 
 ### Eles vêm de todo lado
 
@@ -116,13 +116,13 @@ Trocou o guerreiro pela valquíria? Ela começa no nível 1, e o guerreiro guard
 
 ## 🧙 Os personagens
 
-São **350**, e cada um luta do jeito dele. Os 350 também aparecem do lado de lá.
+São **350**, e cada um tem corpo, arma, rosto e jeito de lutar próprios: anda, prepara o golpe, bate, apanha e comemora do jeito dele. Os 350 também aparecem do lado de lá.
 
 ### As habilidades
 
 São **mais de 500, nenhuma repetida**, cada uma com nome, história e objeto próprios. A Torre de Cerco derruba a escada em cima da fila. A Bruxa do Pântano transforma inimigo em sapo. A Deusa do Abismo prende gente em bolha, sobe e solta. A Capitã Pirata atravessa o campo com um navio fantasma.
 
-<div align="center"><img src="imagens/habilidades.gif" alt="Sete habilidades vistas de cima e em cinema" width="264"></div>
+<div align="center"><img src="imagens/habilidades.gif" alt="Habilidades da Sol, da Sol Muse e da Sol Manus" width="320"></div>
 
 O objeto aparece na mão de quem vai soltar, o corpo prepara o golpe e só depois a habilidade sai. Vista pelos olhos do personagem, ela vira cena de cinema.
 
@@ -144,8 +144,6 @@ A cada pedaço do sol que tu junta, uma Sol entra pro time como heroína. São 6
 |:---:|:---:|:---:|
 | <img src="imagens/tropa.png" alt="Ficha do Guerreiro com as 3 evoluções" width="200"> | <img src="imagens/evoluiu.png" alt="Guerreiro virou Guerreiro Superior" width="200"> | <img src="imagens/heroi.png" alt="Ficha da Sol Claude, com quatro habilidades e uma presença" width="200"> |
 
-
-<div align="center"><img src="imagens/animacoes.gif" alt="Personagens andando, atacando e usando skills" width="520"></div>
 
 <details>
 <summary><b>Ver todo mundo</b></summary>
@@ -183,10 +181,10 @@ Precisa de Android 7 ou mais novo. Já tem uma versão antiga? Instala por cima,
 
 <br>
 
-O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e música são feitos por código. Os bonecos em luta são 3D de verdade, desenhados direto na placa de vídeo, com ossos e queda por física. A imagem passa por um mapa de luz, brilho em Dual Kawase, onda de choque e ajuste de cor.
+O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e música são feitos por código. Cada boneco é descrito em peças e vira milhares de bloquinhos na hora de jogar, em três níveis de detalhe. Um ajudante em segundo plano monta os próximos sem travar a batalha. A imagem passa por um mapa de luz, brilho em Dual Kawase, onda de choque e ajuste de cor.
 
 - **Testar no computador:** abre `app/assets/index.html` no navegador.
-- **Montar o APK:** roda `build.sh`. Ele procura o build-tools em `tools/android-14` e o `android.jar` em `tools/android-34`.
+- **Montar o APK:** roda `build.sh`. Se mexer num modelo, ele mesmo refaz o `obra.js` com o `junta.py`. Ele procura o build-tools em `tools/android-14` e o `android.jar` em `tools/android-34`.
 
 | Arquivo em `app/assets` | O que faz |
 |---|---|
@@ -194,7 +192,13 @@ O jogo é JavaScript puro com WebGL, sem biblioteca. Personagens, mapas e músic
 | `game.js` | Telas, toque e desenho da luta |
 | `gfx.js` | Motor de imagem: desenho, luz, brilho e onda de choque |
 | `corpo.js` | Corpo 3D: ossos, queda, corte e sombra |
-| `poses.js` | Poses de andar, atacar, cair e se arrastar |
+| `fino.js`, `rosto.js` | Transformam peças em bloquinhos e pintam os rostos |
+| `hum.js`, `sols.js`, `bichos.js`, `bichos2.js`, `coisas.js`, `armas.js` | Os modelos de cada personagem, torre, castelo e arma |
+| `mov.js` | Animações: andar, golpe, magia, ultimate, vitória |
+| `efeitos.js` | Efeitos das habilidades |
+| `papel.js` | O visual de papel |
+| `mundo.js`, `fauna.js` | Chão, paredão, plantas e bichos do cenário |
+| `poses.js` | Poses de cair, se arrastar e apanhar |
 | `evo.js` | Nome e visual das evoluções |
 | `cenario.js` | Terreno, árvores e enfeites em 3D |
 | `parts.js` | Texturas de fumaça, fogo e faísca |

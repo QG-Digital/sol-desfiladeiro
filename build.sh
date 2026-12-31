@@ -1,6 +1,7 @@
 set -e
 cd "$(dirname "$0")"
 BT=tools/android-14; AJ=tools/android-34/android.jar
+python3 junta.py
 rm -rf out; mkdir -p out/c out/d
 $BT/aapt2 compile --dir app/res -o out/res.zip
 $BT/aapt2 link -o out/u.apk -I $AJ --manifest app/AndroidManifest.xml -A app/assets out/res.zip

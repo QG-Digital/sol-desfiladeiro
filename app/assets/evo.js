@@ -24,7 +24,7 @@ function build(sp,at,k,s,el){var o=G.parse(sp),t=o.t,E=EL[el]||EL.aco,A=o.acc,h=
    if(s>=3){E.b.forEach(q=>{if(q==='coroa'){if(A.elmo||A.capuz||A.mago)delete A.coroa;A.elmo=A.capuz=0;delete A.elmo;delete A.capuz;if(!A.mago&&!A.mitra)A.coroa=gold}else if(!A[q])A[q]=q==='asas'?mix(E.w,'#ffffff',.3):E.w});if(!o.skull)o.eye=o.eye||0;A.barba=A.barba;o.long=o.long||A.asas?1:o.long;if(!A.faiscas&&!A.notas)A.faiscas=E.w}}
   else{if(s>=1){A.ombros=s===3?gold:'#ffe27a';A.capa=A.capa||(s>1?'#ffb02e':'#fff3c8')}if(s>=2)A.halo=A.halo||'#ffd35a';if(s>=3){A.asas='#fff1b8';A.coroa=gold;A.faiscas='#ffe27a'}}
   o.big=(o.big||1)*(1+.035*s)}
- var m=G.build(o,at),a=m.A,H=a.h,T=a.t,w=a.hw||.6,top=a.top||.6,hz=a.hz||0;if(!hum&&!/castelo|torre/.test(t)){
+ o.evo=s;o.el=el||'aco';o.em=E.m;o.ew=E.w;o.mt=mt;var m=G.build(o,at,k),a=m.A,H=a.h,T=a.t,w=a.hw||.6,top=a.top||.6,hz=a.hz||0;if(!hum&&!m.evoOk&&!/castelo|torre/.test(t)){
   // bicho e objeto: armadura, espinho e coroa presos nos ossos dele
   var tw=a.tw||.6,td=Math.min(1.1,a.td||.5),shh=a.sh||.5,cr=mix(E.w,E.m,.35);
   if(s>=1){m.b(T,0,shh*.62,0,tw*1.08,.09,td*1.08,mt);[-1,1].forEach(q=>{m.b(T,q*tw*.52,shh*.8,td*.1,.16,.2,td*.55,mt);m.b(T,q*tw*.58,shh*.98,td*.1,.08,.2,.1,mul(mt,1.25),{rz:q*-.35})})}

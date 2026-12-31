@@ -1,0 +1,11 @@
+// tira de quadros e filme de um clipe.
+// node prova/tira.js saida.png 'guerreiro:golpe:0:1.2|orc:anda' [S] [N quadros]     (chave:clipe:n:yaw)
+// node prova/tira.js saida.png 'guerreiro!heroica|orc!agarra' [S] [colunas]          (poses de POSES/POSES_MOV)
+// node prova/tira.js saida.mp4|gif 'guerreiro:golpe,golpe1,golpe2,parado::.6|...' [S] [colunas] [segundos] [fps]
+const {chromium}=require('/home/claude/t/node_modules/playwright'),fs=require('fs'),cp=require('child_process');
+(async()=>{const [out,txt,S,N,seg,fps]=process.argv.slice(2),film=/\.(mp4|gif)$/.test(out);const L=txt[0]==='['?JSON.parse(txt):txt.split('|').map(s=>{s=s.trim();if(s.includes('!')){const [k,p]=s.split('!'),[a,y]=p.split(':');return{k,pose:a,c:'parado',yaw:y?+y:undefined}}const [k,c,n,y]=s.split(':'),q={k,c:c||'parado',n:+n||0,yaw:y?+y:undefined};if(film)q.l=q.c.split(',').map(z=>{const r=z.match(/^([a-z]+?)(\d?)(?:x([\d.]+))?$/);return[r[1],+r[2]||0,+r[3]||1]});return q});
+const E=cp.execSync('ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome').toString().trim().split('\n')[0],b=await chromium.launch({executablePath:E,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1200,height:900}}),er=[];p.on('pageerror',e=>er.push((e.stack||e).toString().slice(0,400)));
+await p.goto('file://'+__dirname+'/tira.html');const png=async(q,f)=>fs.writeFileSync(f,Buffer.from((await q.evaluate(c=>c.toDataURL())).split(',')[1],'base64'));
+if(film){const d='/tmp/tira'+process.pid;fs.mkdirSync(d);const F=+fps||24,n=Math.round((+seg||3)*F);for(let i=0;i<n;i++){await p.evaluate(([L,o,t])=>filme(L,o,t),[L,{S:+S||220,cols:+N||4},i/F]);await png(await p.$('#o canvas'),d+'/'+String(i).padStart(4,'0')+'.png')}const a=['-y','-loglevel','error','-framerate',F,'-i',d+'/%04d.png'];cp.execFileSync('ffmpeg',/gif$/.test(out)?[...a,'-vf','split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none',out]:[...a,'-pix_fmt','yuv420p','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-crf','20',out]);fs.rmSync(d,{recursive:true})}
+else{const r=await p.evaluate(([L,o])=>tira(L,o),[L,{S:+S||150,N:+N||10,poses:L[0].pose?1:0}]);if(r.er.length||r.erro)console.log(r);await png(await p.$('#o canvas'),out)}
+if(er.length)console.log('ERROS',er.slice(0,3).join('\n'));await b.close()})();
