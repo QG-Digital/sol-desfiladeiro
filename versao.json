@@ -1,12 +1,10 @@
 {
- "codigo": 30,
- "nome": "15.0",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/965290f8fe136fa26dba54b124c979cfb840b416/SolDesfiladeiro.apk",
- "tamanho": 1433148,
- "sha256": "e855e0e4870958680820fc8231404f64b0bfbb7ee29eaec955e895c7c5d8cd89",
+ "codigo": 31,
+ "nome": "15.1",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/29fdfa09fb8a15b45bd139d04b27c510a3cfb89b/SolDesfiladeiro.apk",
+ "tamanho": 1457848,
+ "sha256": "30729a1b0bcd81057ed340a217de4556676d984542f63bc27f705a2ea4c055e8",
  "novidades": [
-  "Mais 30 heróis, cada um com um jeito só dele",
-  "Herói agora aparece no time inimigo e usa as habilidades de verdade",
-  "As Sols saíram do time inimigo: elas tão presas nos cristais"
+  "Mais 30 heróis: Juiz de Ringue, Tecelã, Vaga-Lume, Contadora de Causos e a turma"
  ]
 }
