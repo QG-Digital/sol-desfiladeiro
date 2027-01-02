@@ -88,7 +88,7 @@ Quem tu acompanha luta em **sequência de três golpes**: dois rápidos e um que
 
 De vez em quando sai uma finalização de cinema, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
 
-Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 160 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? Toca em **Com cena** e ele vira **Sem cena**.
+Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 190 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? Toca em **Com cena** e ele vira **Sem cena**.
 
 <div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com a Sol, o Dragão, a Sol Vocaloid e o Lobo" width="264"></div>
 
@@ -180,7 +180,7 @@ O objeto aparece na mão de quem vai soltar, o corpo prepara o golpe e só depoi
 
 - **Tropas comuns:** uma habilidade própria
 - **Super tropas, heróis e chefes:** 3 habilidades e uma ultimate que junta de 2 a 4 golpes seguidos. Várias têm uma que dispara sozinha: quando apanha, quando derruba alguém ou a cada tantos ataques
-- **160 heróis:** além disso, um bônus pro exército inteiro
+- **190 heróis:** além disso, um bônus pro exército inteiro
 
 **Novidade da 14.5:** 20 heróis novos, com a turma do folclore brasileiro. O Saci some no redemoinho, a Iara faz inimigo mudar de lado, o Mapinguari engole um e cospe nos outros. Pra conseguir, abre **Heróis** e toca em **Invocar**.
 
@@ -201,6 +201,10 @@ E agora **herói aparece no time inimigo também**, usando as habilidades de ver
 **Novidade da 15.1:** mais 30. O Juiz de Ringue fecha a corda e deixa só ele e o maior lá dentro, a Contadora de Causos bota a horda pra dormir, a Vidraceira devolve tudo que jogarem nela, a Tecelã amarra um fio em cada um e quem não correr fica.
 
 ![Os 30 heróis da 15.1](imagens/herois-leva3.jpg)
+
+**Novidade da 15.2:** mais 30. A Locomotiva quebra no caminho, levanta e termina a viagem. O Escaravelho rola uma bola que cresce até ninguém segurar. A Bilboquê manda a bola e é dela que o golpe sai. A Empilhadeira espeta três e sai arrastando.
+
+![Os 30 heróis da 15.2](imagens/herois-leva4.jpg)
 
 ### Evoluções
 
