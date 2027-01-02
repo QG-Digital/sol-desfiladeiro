@@ -1,13 +1,13 @@
 {
- "codigo": 26,
- "nome": "14.6",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/bd5bbd7f2938033af3f457bdd4b4b380971b4580/SolDesfiladeiro.apk",
- "tamanho": 1367248,
- "sha256": "0fa716e32f5b8ea3dc58f2bda36aef46d7173f351e93122a82f07a80f5a3355c",
+ "codigo": 27,
+ "nome": "14.7",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/237a69db80662c72800819002984c05f4abaa15c/SolDesfiladeiro.apk",
+ "tamanho": 1387907,
+ "sha256": "db24ef4a3f31356b5351f6317d1a7a7b4b62272bea41c4f247d1cea7ade142ef",
  "novidades": [
-  "30 heróis novos, cada um com um jeito de lutar só dele",
-  "Aba Heróis com busca, filtro e o botão Quero esse",
-  "Velocidade do jogo: normal, lenta ou bem lenta (na engrenagem)",
-  "A fúria das tropas agora funciona de verdade"
+  "A horda pensa: junta o bando, recua pra curar e caça teus magos",
+  "16 povos: cada fase é de um povo só, com dragão e chefe próprios",
+  "Construtor: ergue casinha que solta inimigo até tu derrubar",
+  "Tua tropa caça catapulta, protege os magos e defende o castelo"
  ]
 }
