@@ -1,10 +1,10 @@
 {
- "codigo": 32,
- "nome": "15.2",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/88fdb59f3ed6051f1694817199abc53f25140f9c/SolDesfiladeiro.apk",
- "tamanho": 1482548,
- "sha256": "48780db68b4e40248717f311f3fdb5450b50aed9806174ad50407b972c47ded1",
+ "codigo": 33,
+ "nome": "15.3",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/5ac1ab77d895d0d1b7bc86400e09dc35254d7e6e/SolDesfiladeiro.apk",
+ "tamanho": 1507248,
+ "sha256": "e3258b16538014f5b8cacecac26cca20d5ea6e16043071fdf409dd34ec7d7412",
  "novidades": [
-  "Mais 30 heróis: Locomotiva, Escaravelho, Bilboquê, Empilhadeira e a turma"
+  "Os últimos 33 heróis: a lista fechou"
  ]
 }
