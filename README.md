@@ -212,6 +212,10 @@ Ao todo são **193 heróis**. Todo mundo que não é Sol pode aparecer no teu ti
 
 ![Os 33 heróis da 15.3](imagens/herois-leva5.jpg)
 
+**Novidade da 15.4:** quando um herói entra no time deles, a câmera vai até ele, mesmo se tu tiver olhando pra outro canto. E no modo de assistir, **herói contra herói vira duelo**: eles se encaram, trocam golpe, cada um solta o especial dele, e quem perde cai com a finalização de quem ganhou. Tá com pressa? Toca em **Pular**.
+
+![Duelo de heróis](imagens/duelo.jpg)
+
 ### Evoluções
 
 Cada personagem evolui até 3 vezes, e as habilidades mudam junto: primeiro ficam maiores, depois ganham o elemento dele, e na última repetem de graça. O Guerreiro vira Guerreiro Superior, depois Oficial, depois Lendário, e muda de armadura, tamanho e força. As criaturas têm nomes e visuais próprios.

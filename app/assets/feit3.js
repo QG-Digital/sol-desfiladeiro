@@ -2,11 +2,14 @@
 (function(R){'use strict';
 var M=R.SIM,G=M.Game.prototype,F=R.FEIT,P=F.P,KIT=R.SKILLS.KIT,ob=F.ob,hit=F.hit,area=F.area,est=F.est,ev=F.ev,alvos=F.alvos,anda=F.anda,livre=F.livre,reta=F.reta,viva=F.viva,cria=F.cria,sin=Math.sin,cos=Math.cos,at=Math.atan2,hy=Math.hypot,min=Math.min,max=Math.max,TAU=6.2832;
 var Z=(g,t,fn)=>g.Z.push({t:t,fn:fn}),grande=(g,j)=>g.r[j]>=1.5,vale=(g,C,j,b)=>g.t[j]===C.F&&g.bn[j]===b;
+// heroi de qualquer um dos lados (de verdade, nao copia)
+var heroi=(g,i)=>!g.sm[i]&&(g.t[i]===2?g.sl[i]>=10&&g.sl[i]<20:!!M.HE['c'+g.k[i].slice(1)]&&/^e\d/.test(g.k[i]));
 // quem usa a jogada tal (pra contar espeto e raiva so de quem precisa)
 var USA={},usa=(k,p)=>{var c=k+p;if(USA[c]==null){var K=KIT[k];USA[c]=K&&K.k.some(s=>s.st.some(q=>q.p===p))?1:0}return USA[c]};
 var ld=G.load;G.load=function(l){var g=this,r=ld.call(g,l),n=g.x.length;if(!g.par)['par','parN','ovo','son','apn','dob','m3','espi','fan'].forEach(k=>g[k]=new Float32Array(n));['par','parN','ovo','son','apn','dob','m3','espi','fan'].forEach(k=>g[k].fill(0));g.fmx={};g.bola={};g.esf={};g.pen9={};g.pis={};g.ulq={};g.cic={};g.cai9=null;return r};
 var ad=G.add;G.add=function(t,k,x,y,o){var i=ad.call(this,t,k,x,y,o);if(i>=0&&this.par){var g=this;g.par[i]=g.parN[i]=g.ovo[i]=g.son[i]=g.apn[i]=g.dob[i]=g.m3[i]=g.espi[i]=g.fan[i]=0;delete g.fmx[i];delete g.bola[i];delete g.esf[i];delete g.pen9[i];delete g.pis[i]}return i};
 var hu=G.hurt;G.hurt=function(i,d,s){var g=this,t=g.t[i];if(!t||!g.par)return hu.call(g,i,d,s);
+ var a0=g.ak;if(g.due9&&a0>=0&&a0!==i&&g.t[a0]===3-t&&!g.fc&&d*2.2>=g.hp[i]+g.sh[i]&&!(g.iv[i]>0)&&heroi(g,i)&&heroi(g,a0)){g.due9=0;g.hp[i]=max(1,min(g.hp[i],g.mh[i]*.12));g.iv[i]=max(g.iv[i],1);g.iv[a0]=max(g.iv[a0],1);g.ev({e:'duelo',a:a0,i:i});return}
  if(g.fan[i]>g.time&&s!=='b')return;
  if(g.par[i]>g.time&&s!=='b'){g.parN[i]++;g.ev({e:'s1',p:'casca',el:'luz',x:g.x[i],y:g.y[i],i:i});return}
  if(g.son[i]>g.time&&s!=='b'){g.son[i]=0;g.stun[i]=min(g.stun[i],.15);d=d*2+(grande(g,i)?0:g.mh[i]*.08)}
