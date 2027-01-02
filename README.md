@@ -42,6 +42,21 @@ Dá pra jogar no visual **Normal**, com bonecos feitos de bloquinhos 3D bem miú
 
 <div align="center"><img src="imagens/papel.png" alt="Dezoito personagens no visual de papel" width="680"></div>
 
+### A horda pensa
+
+Cada fase é de um povo só. São **16 povos**, com gente, bicho, dragão e chefe próprios, e cada um ataca do seu jeito:
+
+- **Clã dos Orcs:** junta o bando e vem tudo de uma vez
+- **Clã das Sombras:** dá a volta e vai direto nos teus magos e arqueiros
+- **Legião dos Mortos:** não tem medo, e alguns levantam de novo
+- **Filhos da Pedra:** vão atrás das tuas torres
+
+Ferido recua pra se curar, e os dragões esperam uns pelos outros pra atacar juntos. Lá pela metade da horda aparece o **Construtor**: ele ergue uma casinha que solta inimigo até tu derrubar.
+
+Tua tropa também pensa: sai pra caçar catapulta e casa, fecha em volta dos magos e volta correndo se o castelo estiver em perigo.
+
+<div align="center"><img src="imagens/casinhas.jpg" alt="As 11 casinhas e o Construtor" width="680"></div>
+
 ### Tiro que erra, ferida que vale
 
 Nada aqui é teleguiado. Flecha, lança e magia saem pra onde o alvo tava, em arco, um pouco mais pra cima ou mais pra baixo a cada disparo. Se ele andar, pode escapar. A flecha que erra segue em frente, pega outro no caminho ou finca no chão.
