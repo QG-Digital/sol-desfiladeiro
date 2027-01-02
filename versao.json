@@ -1,12 +1,10 @@
 {
- "codigo": 28,
- "nome": "14.8",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/dce2c05aa5166856dc8de88a1a7f7365a1624914/SolDesfiladeiro.apk",
+ "codigo": 29,
+ "nome": "14.9",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/56ef8e30776680e525ff40fab244eb2e4227bd4d/SolDesfiladeiro.apk",
  "tamanho": 1392003,
- "sha256": "30346153d43a9290561f35dda35dbedc1d901ce0f9a2f26317993dc65ebcaa3c",
+ "sha256": "e32e5db28ca6ea87d137c5bf7ff78b80c1a810133e9dc40bf094d7a9ccf2e263",
  "novidades": [
-  "Construtor de Torres: ele espalha torre inimiga pelo mapa, com guarda em volta",
-  "O Construtor agora monta uma mini vila, e tudo quebra",
-  "A horda desvia do lado que tu encheu de torre"
+  "Trocou de herói? O que tava em campo some e o novo nasce no lugar"
  ]
 }
