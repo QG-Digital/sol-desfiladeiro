@@ -1,13 +1,12 @@
 {
- "codigo": 27,
- "nome": "14.7",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/237a69db80662c72800819002984c05f4abaa15c/SolDesfiladeiro.apk",
- "tamanho": 1387907,
- "sha256": "db24ef4a3f31356b5351f6317d1a7a7b4b62272bea41c4f247d1cea7ade142ef",
+ "codigo": 28,
+ "nome": "14.8",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/dce2c05aa5166856dc8de88a1a7f7365a1624914/SolDesfiladeiro.apk",
+ "tamanho": 1392003,
+ "sha256": "30346153d43a9290561f35dda35dbedc1d901ce0f9a2f26317993dc65ebcaa3c",
  "novidades": [
-  "A horda pensa: junta o bando, recua pra curar e caça teus magos",
-  "16 povos: cada fase é de um povo só, com dragão e chefe próprios",
-  "Construtor: ergue casinha que solta inimigo até tu derrubar",
-  "Tua tropa caça catapulta, protege os magos e defende o castelo"
+  "Construtor de Torres: ele espalha torre inimiga pelo mapa, com guarda em volta",
+  "O Construtor agora monta uma mini vila, e tudo quebra",
+  "A horda desvia do lado que tu encheu de torre"
  ]
 }
