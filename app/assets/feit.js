@@ -1,7 +1,7 @@
 // Motor das habilidades 11: cada jeito poe objetos de verdade no campo (g.O) e eles batem quando encostam.
 (function(R){'use strict';
 var M=R.SIM,G=M.Game.prototype,KIT=R.SKILLS.KIT,EX=R.SKILLS.EX,PT=R.SKILLS.PT,UN1=R.SKILLS.UN1,PH=2699,TAU=6.2832,rnd=(a,b)=>a+Math.random()*(b-a);
-var SUP={lanterna:1,oculta:1,acode:1,imortal:1,soldado:1,gruda:1,escudao:1,trilho:1,duble:1,imita:1,sombra:1,cura:1,escudo:1,anima:1,pressa:1,milagre:1,renasce:1,forja:1,chama:1,clona:1,exercito:1,reune:1,gigante:1,casca:1,mascote:1,orbita:1,torre:1};
+var SUP={neblina:1,poca:1,ovo:1,regenera:1,apara:1,dobra:1,forma:1,mare:1,denovo:1,ciclo:1,lanterna:1,oculta:1,acode:1,imortal:1,soldado:1,gruda:1,escudao:1,trilho:1,duble:1,imita:1,sombra:1,cura:1,escudo:1,anima:1,pressa:1,milagre:1,renasce:1,forja:1,chama:1,clona:1,exercito:1,reune:1,gigante:1,casca:1,mascote:1,orbita:1,torre:1};
 // daqui sai do ponto onde o passo anterior terminou; o resto sai do dono
 var PTO={anel:1,espiral:1,racha:1,campo:1,chuva:1,queda:1,suga:1,estoura:1,cerca:1,minas:1,torre:1,chama:1,exercito:1,muro:1};
 var ld=Game0();function Game0(){return G.load}
@@ -152,6 +152,6 @@ var hu=G.hurt;G.hurt=function(i,d,src){var g=this,t=g.t[i];if(!t)return;if(g.vul
 G.conta=function(i,tg){var g=this,Q=KIT[g.k[i]],p=Q&&Q.pas;if(p&&typeof p.on==='number'&&++g.pac[i]>=p.on){if(g.pt9[i]>g.time)return;g.pac[i]=0;passiva(g,i,p.q,tg,g.x[i],g.y[i],2)}};
 G.heroCast=function(h,q){var g=this,i=g.hid[h];if(i==null||g.t[i]!==2||g.sl[i]!==10+h||g.state!=='go')return 0;if(g.sc[i*4+q]>g.time)return 0;var ok=g.magia(i,q,g.near(1,g.x[i],g.y[i],12));if(ok)M.qadd(g.S,'skill',1);return ok?1:-1};
 G.auto=function(i,tg){var g=this,t=g.t[i],hero=g.sl[i]>=10,K=KIT[g.k[i]].k;if(g.vi[i]||g.sm[i])return;if(K.length===1){if(K[0].cd&&g.sc[i*4]<=g.time&&g.tok[t]>=1){if(g.magia(i,0,tg))g.tok[t]-=1;else g.sc[i*4]=g.time+.8+Math.random()*.6}return}
- var free=hero||t===1&&g.r[i]>1.5;for(var q=3;q>=0;q--){if(!K[q].cd||g.sc[i*4+q]>g.time)continue;var cost=q===3?2.4:1;if(!free&&g.tk2[t]<cost)return;if(g.magia(i,q,tg)){if(!free)g.tk2[t]-=cost;return}else g.sc[i*4+q]=g.time+1.2}};
+ var free=hero||t===1&&(g.r[i]>1.5||g.rv9&&g.rv9[i]&&g.rv9[i]===g.bn[i]);for(var q=3;q>=0;q--){if(!K[q].cd||g.sc[i*4+q]>g.time)continue;var cost=q===3?2.4:1;if(!free&&g.tk2[t]<cost)return;if(g.magia(i,q,tg)){if(!free)g.tk2[t]-=cost;return}else g.sc[i*4+q]=g.time+1.2}};
 R.FEIT={P:P,U:U,PTO:PTO,ob:ob,hit:hit,area:area,est:est,ev:ev,alvos:alvos,anda:anda,livre:livre,reta:reta,viva:viva,cria:cria,anda1:anda1};
 })(typeof window!=='undefined'?window:globalThis);

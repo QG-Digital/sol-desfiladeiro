@@ -6,7 +6,7 @@ var M=R.SIM,G=M.Game.prototype,OR=M.OR,CL=M.CLS,V={x:0,y:0,s:1},NADA={x:0,y:0,s:
 var TRAS=k=>M.atras(k)>=3,LUTA={S:1,E:1,L:1,B:1};
 G.load=function(l){var g=this;g.hm.fill(0);g.cp={};g.fila=[];g.am=[];g.cu1=[];g.cu2=[];g.tr2=[];g.frente=0;g.casas=[];g.jn=null;g.jnT=6+rnd()*8;g.rvF=0;g.avT={};g.obN=0;g.obra=null;load.call(g,l);
  // construtores: vem no fim da horda
- var P=g.povo||{};if(l>=5&&!g.ecl&&!/gigantes|elite|corrida/.test(g.evn||''))g.obN=1+(l>=14?1:0)+(l>=26?1:0)+(P.obra||0);g.obP=Math.ceil(g.total*(.52+rnd()*.12));g.toN=l>=8&&g.obN?1+(l>=20?1:0):0;g.toP=Math.ceil(g.total*(.14+rnd()*.1));g.pl={};g.risco=null;g.desv=0;g.rkT=3};
+ var P=g.povo||{};if(l>=5&&!g.ecl&&!/gigantes|elite|corrida/.test(g.evn||''))g.obN=1+(l>=14?1:0)+(l>=26?1:0)+(P.obra||0);g.obP=Math.ceil(g.total*(.52+rnd()*.12));g.toN=l>=8&&g.obN?1+(l>=20?1:0):0;g.toP=Math.ceil(g.total*(.14+rnd()*.1));g.pl={};g.risco=null;g.desv=0;g.rkT=3;g.rivais(l)};
 // aviso na tela, sem repetir toda hora
 G.avisa=function(q,o){var g=this,t=g.avT[q];if(t!=null&&g.time-t<45)return;g.avT[q]=g.time;g.ev(Object.assign({e:'ia',q:q},o))};
 G.poe=function(i,m,t,x,y,n){var g=this;g.hm[i]=m;g.ht[i]=g.time+t;if(x!=null){g.hx[i]=x;g.hy[i]=y}g.hn[i]=n==null?-1:n};
@@ -50,6 +50,10 @@ G.plano=function(P){var g=this,J=g.jn,i,pr=g.out/g.total,fim=g.out>=g.total;
 };
 G.guia=function(i,b,k){var g=this;guia.call(g,i,b,k);if(i<0||b)return;if(g.desv&&rnd()<g.desv)g.hr[i]|=64;if(k==='obreiro'||k==='mestre'){g.wp[i]=-1;g.praca(i);return}var J=g.jn;if(J&&!J.so&&k!=='elite'&&!/^cer_/.test(k)&&!OR[g.k[i]].cerco){g.wp[i]=-1;g.poe(i,8,13);return}
  var P=g.povo||{},c=CL[g.k[i]];if(c==='S'?rnd()<.35+P.caca:LUTA[c]&&rnd()<P.caca)g.hr[i]|=8};
+// ---------- heroi rival: entra no meio da horda, um de cada vez, na ordem da lista
+G.rivais=function(l){var g=this,S=g.S;g.rv9={};g.rivL=[];g.rivP=1e9;if(l<6||g.ecl||l%3&&rnd()>.22)return;var L=M.RIVS(),n=l%3?1:1+(l>=24?1:0)+(l>=48?1:0),p=S.riv||0,meu={};(S.heq||[]).forEach(k=>meu['e'+k.slice(1)]=1);for(var q=0;q<L.length&&g.rivL.length<n;q++){var k=L[(p+q)%L.length];if(!meu[k])g.rivL.push(k)}g.rivP=Math.ceil(g.total*(.22+rnd()*.2))};
+G.rivNasce=function(k){var g=this,l=g.level,i=g.orc(k,0);if(i<0)return;var o=OR[k],f=M.mods(g.S),at=CL[k],pe=(M.UN[k]||{}).rg<3;g.hp[i]=g.mh[i]=M.orcHp(g.S,l)*(at==='T'||at==='B'?34:at==='S'||at==='A'||at==='M'?20:26);g.d[i]=M.orcDm(g.S,l)*3;g.r[i]=max(.62,min(.8,g.r[i]));g.sp[i]=min(4.2,max(2.4,g.sp[i]));g.ez[i]=l>40?2:l>18?1:0;g.as[i]=.8;g.rv9[i]=g.bn[i];g.total++;g.left++;g.out++;g.guia(i,false,'fast');if(at==='S')g.hr[i]|=8;g.avT.rival=null;g.avisa('rival',{k:k,x:g.x[i],y:g.y[i]});g.S.riv=(g.S.riv||0)+1};
+G.rivCai=function(i){var g=this,v=M.orcCash(g.S,g.level)*45,c=4;g.S.cash+=v;g.S.run+=v;g.S.gems+=c;g.avT.rivalCai=0;g.avisa('rivalCai',{k:g.k[i],n:c,x:g.x[i],y:g.y[i]})};
 // ---------- obras: casa, torre e vila. Cada obreiro tem um plano g.pl[i]={t,k,x,y,c,fila}
 // acha um canto bom. f = nota do lugar (menor ganha, null nao serve)
 G.canto=function(n,f){var g=this,b=null,q;for(q=0;q<n;q++){var x=3+rnd()*(g.W-6),y=3+rnd()*(g.H-6),c=g.cell(x,y),d=g.dg[c],e=g.db[c];if(d<5||e<14||e>1e5||d>1e5||g.sample(x,y)>-1.6)continue;if(g.T.some(t=>hy(t.x-x,t.y-y)<7))continue;var v=f(x,y,d,e);if(v!=null&&(!b||v<b[0]))b=[v,x,y]}return b};

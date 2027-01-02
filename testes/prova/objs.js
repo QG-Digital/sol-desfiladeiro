@@ -1,0 +1,5 @@
+// confere objeto de toda habilidade das levas contra os que o jogo sabe desenhar. node prova/objs.js
+global.window=globalThis;const A=__dirname+'/../app/assets/',fs=require('fs');const V=f=>fs.existsSync(A+f+'.js')&&require('vm').runInThisContext(fs.readFileSync(A+f+'.js','utf8'),{filename:f});['chars','novos','leva1','leva2','leva3','leva4','leva5','levas','skills','habil'].forEach(V);
+const ok=new Set(),n0=401;const K=SKILLS.KIT;for(const k in K){const m=k.match(/^[ce](\d+)/);if(m&&+m[1]>=n0)continue;K[k].k.forEach(s=>s.st.forEach(t=>ok.add(t.o)))}
+const f=fs.readFileSync(A+'skills.js','utf8')+fs.readFileSync(A+'efeitos.js','utf8')+fs.readFileSync(A+'game.js','utf8');let r=0;CHARS.slice(n0).forEach((c,i)=>K['c'+(i+n0)].k.forEach(s=>s.st.forEach(t=>{if(t.o&&!ok.has(t.o)){const q=new RegExp('[^a-z]'+t.o.replace(/^m:/,'')+'\\b').test(f);if(!q&&!/^m:c\d+$/.test(t.o)){r++;console.log('sem desenho:',c.n,t.o)}else console.log('conferir:',c.n,t.o)}})));
+const P={};CHARS.slice(371).forEach((c,i)=>K['c'+(i+371)].k.forEach(s=>s.st.forEach(t=>P[t.p]=(P[t.p]||0)+1)));console.log(CHARS.length,'herois;',r,'sem desenho');

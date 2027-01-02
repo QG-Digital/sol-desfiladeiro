@@ -88,7 +88,7 @@ Quem tu acompanha luta em **sequência de três golpes**: dois rápidos e um que
 
 De vez em quando sai uma finalização de cinema, com câmera lenta e vários ângulos do mesmo golpe: pelos olhos, por cima do ombro, de lado, de baixo, atrás do inimigo e até junto da flecha. A arma encosta de verdade no corpo, abre um buraco e voam pedaços na cor daquele lugar.
 
-Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 70 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? Toca em **Com cena** e ele vira **Sem cena**.
+Cada bicho luta com o que tem. O lobo morde e sacode, o cervo ergue no chifre, o caranguejo corta com a pinça, o escorpião fura com o ferrão, a muralha cai em cima. Cada um dos 130 heróis tem duas cenas só dele. Enquanto a cena roda, o resto da batalha para e ninguém tapa a câmera. Não quer os cortes de câmera? Toca em **Com cena** e ele vira **Sem cena**.
 
 <div align="center"><img src="imagens/cinema.gif" alt="Cenas de luta em câmera lenta com a Sol, o Dragão, a Sol Vocaloid e o Lobo" width="264"></div>
 
@@ -180,7 +180,7 @@ O objeto aparece na mão de quem vai soltar, o corpo prepara o golpe e só depoi
 
 - **Tropas comuns:** uma habilidade própria
 - **Super tropas, heróis e chefes:** 3 habilidades e uma ultimate que junta de 2 a 4 golpes seguidos. Várias têm uma que dispara sozinha: quando apanha, quando derruba alguém ou a cada tantos ataques
-- **70 heróis:** além disso, um bônus pro exército inteiro
+- **130 heróis:** além disso, um bônus pro exército inteiro
 
 **Novidade da 14.5:** 20 heróis novos, com a turma do folclore brasileiro. O Saci some no redemoinho, a Iara faz inimigo mudar de lado, o Mapinguari engole um e cospe nos outros. Pra conseguir, abre **Heróis** e toca em **Invocar**.
 
@@ -191,6 +191,12 @@ O objeto aparece na mão de quem vai soltar, o corpo prepara o golpe e só depoi
 Achou rápido demais? Toca na engrenagem e muda a **Velocidade**.
 
 ![Os 30 heróis da 14.6](imagens/herois-leva1.jpg)
+
+**Novidade da 15.0:** mais 30 heróis. A Fumaceira some dentro da própria fumaça, o Fogueteiro põe barril em fila e um acende o outro, a Escultora vira pedra quem olhar pra ela, a Fotógrafa prende o fôlego e dá um tiro só.
+
+E agora **herói aparece no time inimigo também**, usando as habilidades de verdade. Derrubou, ganha cristal. As Sols não: elas tão presas nos cristais, esperando tu buscar.
+
+![Os 30 heróis da 15.0](imagens/herois-leva2.jpg)
 
 ### Evoluções
 

@@ -4,6 +4,52 @@
 var K=R.SKILLS.KIT,EL=R.SKILLS.EL,CL=R.SKILLS.CL,CH=R.CHARS;
 // jeito: [tempo de volta, quantos, texto]
 var PT={
+ neblina:[14,1,'Nuvem no chão: lá dentro ninguém acerta ele, e a turma leva menos dano'],
+ poca:[13,1,'Vira poça: ninguém acerta, e quem pisa perde vida pra ele'],
+ rasante:[14,1,'Voa por cima de tudo, até de parede, largando no caminho'],
+ ovo:[24,1,'Se cair enquanto dura, vira casca e levanta com metade da vida'],
+ rajada:[11,8,'{n} tiros sem parar, virando pra onde tem gente'],
+ terceira:[6,1,'Cada toque deixa marca, e na terceira estoura'],
+ furia:[15,1,'Perde a cabeça: corre no mais perto, bate sem parar e se cura batendo'],
+ mira:[13,1,'Mira no mais ferido e dá um tiro só. Quem entrar na frente, leva'],
+ arena:[16,1,'Fecha uma roda só com ele e o mais forte. O resto fica de fora'],
+ olhar:[13,1,'Quem olhar de frente vira pedra. Quem tá de costas só fica lento'],
+ regenera:[16,1,'Recupera vida aos poucos e anda mais'],
+ forma:[20,1,'Vira outra coisa por um tempo, com outro corpo e outro jeito de bater'],
+ encanto:[13,1,'O inimigo larga tudo e vem andando de guarda aberta'],
+ vitais:[10,1,'Um golpe certo em cada lado do alvo. Cada um conta pela vida toda e cura'],
+ apara:[13,1,'Por um instante nada entra. Depois devolve, mais forte quanto mais veio'],
+ barris:[11,3,'{n} em fila: um estoura o outro'],
+ cartucho:[8,1,'De cara arrebenta, de longe só arranha'],
+ ciclo:[8,1,'Cada vez sai uma coisa diferente, sempre na mesma ordem'],
+ braco:[12,1,'{n} no chão que batem juntos em quem chegar perto'],
+ alma:[13,1,'Arranca o espírito do mais forte: bater no espírito dói no dono'],
+ arranca:[9,1,'Cada golpe deixa um espeto. Agora arranca todos de uma vez'],
+ geral:[50,1,'Acerta todo inimigo do mapa, esteja onde estiver'],
+ pisca:[8,1,'Aparece mais na frente, até do outro lado da parede. Seguidas, doem mais'],
+ possui:[16,1,'Entra dentro do inimigo e sai rasgando'],
+ veste:[13,1,'Toma o lugar de quem acabou de cair, com a força e a vida dele'],
+ sozinho:[8,1,'Caça quem ficou sozinho: longe da turma dói mais que o dobro'],
+ denovo:[12,1,'Repete a última habilidade, um pouco mais forte'],
+ sono:[13,1,'Dá sono e depois dorme. Quem acordar com pancada leva em dobro'],
+ trava:[14,1,'Segura um só e não larga'],
+ amarra:[13,1,'Amarra todo mundo em volta: quem não fugir em 2 segundos, fica preso'],
+ mare:[9,3,'Vai pulando: no inimigo machuca, no amigo cura'],
+ longe:[8,1,'Quanto mais longe acerta, mais dói'],
+ bolao:[12,1,'Bola que cresce enquanto rola e leva todo mundo'],
+ manda:[6,1,'Manda a bola até o inimigo. Ela corta o caminho e fica lá'],
+ bate:[9,1,'O golpe sai de onde a bola tá, não dele'],
+ trilha:[12,1,'Risca o chão numa linha comprida que fica queimando'],
+ cruza:[10,1,'Atravessa todo mundo: cura quem é da turma e fere quem não é'],
+ devolve:[11,1,'Um murro com tudo que ele apanhou até agora'],
+ pilao:[13,1,'Agarra o maior, pula com ele e cai em cima da turma dele'],
+ arrasta:[13,3,'Prende até {n} e sai arrastando'],
+ esferas:[6,1,'{n} que caem e ficam no campo, esperando'],
+ junta:[12,1,'Joga num alvo só tudo que ficou no campo'],
+ divide:[8,1,'Acertou ou chegou no fim, abre em duas, uma pra cada lado'],
+ penas:[7,3,'{n} em leque, e cada uma fica fincada no chão'],
+ recolhe:[9,1,'Puxa de volta tudo que ficou no chão. Três na mesma pessoa, prende'],
+ dobra:[12,1,'A próxima habilidade sai em dobro'],
  fisga:[9,1,'Gancho que puxa sempre a mesma distância: de longe chega na mão, de perto cai atrás'],
  colo:[12,1,'Prende, dá dois puxões curtos e depois vai até o inimigo'],
  meio:[11,1,'Os dois se encontram no meio do caminho. Se pegar na parede, vai até a parede'],
@@ -62,7 +108,7 @@ var PT={
 var EF={a:'Atordoa',c:'Cura quem é do time',d:'Derrete a armadura: leva 35% mais dano',e:'Empurra',g:'Deixa lento',j:'Joga pro alto',m:'Dá medo: sai correndo',p:'Prende no lugar',q:'Queima',s:'Faz sangrar',v:'Rouba vida',x:'Puxa pra perto'};
 // segunda evolucao: o elemento entra na skill
 var EX={fogo:'q',gelo:'g',veneno:'d',raio:'a',luz:'c',sombra:'m',natureza:'p',agua:'e',terra:'j',vento:'j',som:'a',arcano:'x',aco:'s',sangue:'v'};
-var UN1={fisga:1,colo:1,meio:1,agarra:1,sonda:1,lanterna:1,costas:1,oculta:1,vaivem:1,sombra:1,marca:1,chute:1,acode:1,rolinho:1,prata:1,parede:1,missil:1,acumula:1,estuda:1,castigo:1,imortal:1,imita:1,gruda:1,arma:1,escudao:1,provoca:1,come:1,trator:1,parrudo:1,tres:1,poleiro:1,isca:1,trilho:1,duble:1,persegue:1,queda:1,golpe:1,rola:1,passa:1,corre:1,salta:1,gira:1,campo:1,aura:1,cerca:1,brota:1,onda:1,bafo:1,suga:1,casca:1,escudo:1,anima:1,pressa:1,tempo:1,engole:1,troca:1,sorte:1,gigante:1,renasce:1,noite:1,milagre:1,estoura:1,forja:1,reune:1,reto:0};
+var UN1={neblina:1,poca:1,rasante:1,ovo:1,terceira:1,furia:1,mira:1,arena:1,olhar:1,regenera:1,forma:1,encanto:1,vitais:1,apara:1,cartucho:1,ciclo:1,alma:1,arranca:1,geral:1,pisca:1,possui:1,veste:1,sozinho:1,denovo:1,sono:1,trava:1,amarra:1,longe:1,bolao:1,manda:1,bate:1,trilha:1,cruza:1,devolve:1,pilao:1,junta:1,divide:1,recolhe:1,dobra:1,fisga:1,colo:1,meio:1,agarra:1,sonda:1,lanterna:1,costas:1,oculta:1,vaivem:1,sombra:1,marca:1,chute:1,acode:1,rolinho:1,prata:1,parede:1,missil:1,acumula:1,estuda:1,castigo:1,imortal:1,imita:1,gruda:1,arma:1,escudao:1,provoca:1,come:1,trator:1,parrudo:1,tres:1,poleiro:1,isca:1,trilho:1,duble:1,persegue:1,queda:1,golpe:1,rola:1,passa:1,corre:1,salta:1,gira:1,campo:1,aura:1,cerca:1,brota:1,onda:1,bafo:1,suga:1,casca:1,escudo:1,anima:1,pressa:1,tempo:1,engole:1,troca:1,sorte:1,gigante:1,renasce:1,noite:1,milagre:1,estoura:1,forja:1,reune:1,reto:0};
 function passo(s,first){s=s.trim();var a=s.split(/\s+/),p=a.shift(),o='',n=0,f='';a.forEach(function(w){if(/^\d+$/.test(w))n=+w;else if(w[0]==='-')f+=w.slice(1);else if(w==='$')f+='$';else if(o&&w.length===1)f+=p==='casca'?w.toUpperCase():w;else o=w});if(!PT[p])throw new Error('jeito '+p);return{p:p,o:o,n:n||PT[p][1],f:f,n0:n}}
 function texto(S){var T=[],F='';S.forEach(function(s){var x=PT[s.p][2].replace('{n}',s.n).replace('{o}','Tiro que');if(s.n===1)x=x.replace('cópias ajudam','cópia ajuda').replace('1 aliados entram','1 aliado entra').replace('1 ajudam','Um ajuda').replace('1 caem','Um cai').replace('Marca 1, que explodem','Marca um, que explode').replace('Levanta 1','Levanta um').replace('1 atravessam','Um atravessa').replace('Transforma 1','Transforma um').replace('1 troca','Um inimigo troca').replace('em até 1 inimigos, um por um','em um inimigo').replace('1 que fazem curva','Um que faz curva');if(T.length)x=x[0].toLowerCase()+x.slice(1);T.push(x);for(var i=0;i<s.f.length;i++){var c=s.f[i].toLowerCase();if(F.indexOf(c)<0)F+=c}});var e=F.split('').filter(function(c){return EF[c]}).map(function(c){return EF[c]});return T.join('. Depois ')+'.'+(e.length?' '+e.join('. ')+'.':'')}
 function linha(l,e,i,sup){var a=l.split('|'),q=a[1].trim(),ps=0,m=q.match(/^\*(\w+)\s+/);if(m){ps=/^\d+$/.test(m[1])?+m[1]:m[1];q=q.slice(m[0].length)}var st=q.split('>').map(passo),cd=PT[st[0].p][0];st.slice(1).forEach(function(){cd+=2});if(i===3)cd=54;else if(sup)cd=cd*.95+i;
