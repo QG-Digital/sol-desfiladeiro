@@ -1,10 +1,11 @@
 {
- "codigo": 33,
- "nome": "15.3",
- "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/5ac1ab77d895d0d1b7bc86400e09dc35254d7e6e/SolDesfiladeiro.apk",
- "tamanho": 1507248,
- "sha256": "e3258b16538014f5b8cacecac26cca20d5ea6e16043071fdf409dd34ec7d7412",
+ "codigo": 34,
+ "nome": "15.4",
+ "apk": "https://raw.githubusercontent.com/QG-Digital/sol-desfiladeiro/ee0d3633daff6ce43be7ccff239a22ca88340d77/SolDesfiladeiro.apk",
+ "tamanho": 1511344,
+ "sha256": "5702405d6aa9cf512f3f27db64bb86038a24d8d0979ab078fb7a86a9c811361d",
  "novidades": [
-  "Os últimos 33 heróis: a lista fechou"
+  "A câmera vai até o herói que chega no time inimigo",
+  "Duelo de herói contra herói no modo assistir, com o especial e a finalização de cada um"
  ]
 }
