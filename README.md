@@ -51,7 +51,11 @@ Cada fase é de um povo só. São **16 povos**, com gente, bicho, dragão e chef
 - **Legião dos Mortos:** não tem medo, e alguns levantam de novo
 - **Filhos da Pedra:** vão atrás das tuas torres
 
-Ferido recua pra se curar, e os dragões esperam uns pelos outros pra atacar juntos. Lá pela metade da horda aparece o **Construtor**: ele ergue uma casinha que solta inimigo até tu derrubar.
+Ferido recua pra se curar, e os dragões esperam uns pelos outros pra atacar juntos. Lá pela metade da horda aparece o **Construtor**: ele ergue uma casinha que solta inimigo até tu derrubar. Em volta dela ele monta uma mini vila, com casinha, poço, fogueira e cerca, e tudo isso quebra.
+
+A partir da fase 8 vem também o **Construtor de Torres**: ele espalha torre pelo mapa, cada povo com a sua. Uns inimigos ficam parados nela e outros rondam em volta. E se tu encher um lado de torre, a horda passa a vir pelo outro.
+
+<div align="center"><img src="imagens/torres-deles.jpg" alt="As torres de cada povo e o Construtor de Torres" width="680"></div>
 
 Tua tropa também pensa: sai pra caçar catapulta e casa, fecha em volta dos magos e volta correndo se o castelo estiver em perigo.
 
